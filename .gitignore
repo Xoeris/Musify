@@ -60,8 +60,11 @@ publish/
 **/android/build/
 # <<<
 
-# Platform build outputs
-/linux/
-/windows/
-/macos/
+# Platform build outputs (keep empty folders tracked via .gitkeep)
+/linux/*
+!/linux/.gitkeep
+/windows/*
+!/windows/.gitkeep
+/macos/*
+!/macos/.gitkeep
 /Musify/

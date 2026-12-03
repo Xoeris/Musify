@@ -8,6 +8,18 @@ Built on **XIME** (Xoeris Interactive Modular Ecosystem). Runs on **Windows, Lin
 
 ---
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Musify Preview 1](screenshots/screenshot01.png) | ![Musify Preview 2](screenshots/screenshot02.png) |
+| ![Musify Preview 3](screenshots/screenshot03.png) | ![Musify Preview 4](screenshots/screenshot04.png) |
+| ![Musify Preview 5](screenshots/screenshot05.png) | ![Musify Preview 6](screenshots/screenshot06.png) |
+
+![Musify Preview 7](screenshots/screenshot07.png)
+
+---
+
 ## Table of contents
 
 1. [Features](#features)
