@@ -493,8 +493,7 @@ public class GlobalMiniPlayerManager {
         boolean playerTakesScreen = state.miniPlayer != null
                 && (state.miniPlayer.isFullscreenOpen()
                     || (isBigIcon && state.miniPlayer.getVisibility() == View.VISIBLE));
-        int floatingVisibility = playerTakesScreen ? View.GONE : View.VISIBLE;
-        if (btnDevices != null) btnDevices.setVisibility(floatingVisibility);
+        if (btnDevices != null) btnDevices.setVisibility(View.GONE);
 
         float targetTranslationY = -(Math.max(0, targetBottom - baseXmlBottom));
         applySmoothTranslationY(fabSarah, targetTranslationY);
@@ -613,7 +612,7 @@ public class GlobalMiniPlayerManager {
                 playerHost.removeView(child);
                 if (!playerOff) return;
                 View devices = activity.findViewById(R.id.btnDevicesSync);
-                if (devices != null) devices.setVisibility(View.VISIBLE);
+                if (devices != null) devices.setVisibility(View.GONE);
                 applySmoothTranslationY(activity.findViewById(R.id.fabSarah), 0f);
                 applySmoothTranslationY(activity.findViewById(R.id.btnDevicesSync), 0f);
                 return;
