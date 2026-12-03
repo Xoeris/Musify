@@ -169,7 +169,7 @@
           <Button x:Name="SettingsBtn" Classes="navButton" Width="28" Height="28" Padding="0" Margin="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Settings (Ctrl+,)">
             <local:SvgIcon Source="avares://Musify/resources/svg/xoeris_settings.svg" Width="14" Height="14"/>
           </Button>
-          <Button x:Name="BtnAccount" Classes="navButton" Click="AccountButton_Click" ToolTip.Tip="Xoeris Account" Height="28" Padding="6,0" Margin="2,0,6,0" VerticalAlignment="Center" VerticalContentAlignment="Center">
+          <Button x:Name="BtnAccount" IsVisible="False" Classes="navButton" Click="AccountButton_Click" ToolTip.Tip="Account" Height="28" Padding="6,0" Margin="2,0,6,0" VerticalAlignment="Center" VerticalContentAlignment="Center">
             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
               <Border Width="22" Height="22" CornerRadius="11" Background="#FFC94A">
                 <TextBlock x:Name="TxtAccountInitial" Text="?" Foreground="#1B1B22" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -378,7 +378,7 @@
 
           <!-- Right: Play On-Device + Queue + Fullscreen -->
           <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="4">
-            <Button x:Name="BtnDevices" Classes="iconButton" Click="DevicesButton_Click" ToolTip.Tip="Play On-Device (Connect to a device)">
+            <Button x:Name="BtnDevices" IsVisible="False" Classes="iconButton" Click="DevicesButton_Click" ToolTip.Tip="Play On-Device (Connect to a device)">
               <PathIcon x:Name="DevicesButtonIcon" Width="16" Height="16"
                         Data="M4,6H22V4H4C2.9,4 2,4.9 2,6V17H0V20H14V17H4V6M23,8H17C16.45,8 16,8.45 16,9V19C16,19.55 16.45,20 17,20H23C23.55,20 24,19.55 24,19V9C24,8.45 23.55,8 23,8M22,17H18V10H22V17Z"/>
             </Button>
