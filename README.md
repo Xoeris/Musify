@@ -31,13 +31,16 @@ Built on **XIME** (Xoeris Interactive Modular Ecosystem). Runs on **Windows, Lin
 
 ## Table of contents
 
-1. [Features](#features)
-2. [How it works](#how-it-works)
-3. [Getting started](#getting-started)
-4. [Platform support](#platform-support)
-5. [Configuration and data](#configuration-and-data)
-6. [Feedback](#feedback)
-7. [Acknowledgements and license](#acknowledgements)
+1. [Screenshots](#screenshots)
+2. [Features](#features)
+3. [Command-Line Interface (CLI)](#command-line-interface-cli)
+4. [Repository layout](#repository-layout)
+5. [How it works](#how-it-works)
+6. [Getting started & building from source](#getting-started)
+7. [Platform support](#platform-support)
+8. [Configuration and data](#configuration-and-data)
+9. [Feedback](#feedback)
+10. [Acknowledgements and license](#acknowledgements)
 
 ---
 
@@ -49,11 +52,13 @@ Musify is a **desktop music player and audio workstation** with a companion **An
 
 | Page / Component | What it does |
 |---|---|
-| **Home (Overview)** | Recently played tracks, recommended mixes, quick library stats, and instant resume. |
-| **Library** | Track collection browser with fast sorting and grouping by Title, Artist, Album, Genre, and Year. |
-| **Playlists** | Custom playlist manager: create, reorder, and import/export `.xmpx` playlists compatible with the mobile app. |
-| **Now Playing** | Immersive player view with album artwork, real-time waveform progress seeker, queue drawer, and volume controls. |
+| **Home (Overview)** | Recently played tracks, library stats, and instant resume. |
 | **Search** | Instant multi-field library search across titles, artists, albums, and folder paths. |
+| **Library** | Track collection browser with fast sorting and grouping by Title, Artist, Album, Genre, and Year. |
+| **Playlists** | Custom playlist manager: create, reorder, and import/export `.xmpx` playlists compatible with the Android app. |
+| **Download** | Built-in track/playlist downloader with configurable output format and quality settings. |
+| **Languages** | Multi-language UI localization switcher. |
+| **Now Playing** | Full-screen player with album artwork gradient, word-synced lyrics, real-time FFT spectrum visualizer, waveform progress seeker, and queue drawer. |
 | **Settings** | Audio tuning (crossfade, volume boost), watched folders, system tray behaviors, and theme preferences. |
 
 ---
@@ -84,6 +89,41 @@ Android companion app · minSdk 24 · targetSdk 36 · ABIs `armeabi-v7a`, `arm64
 - Volume boost up to 200% with normalization.
 - Interchangeable `.xmpx` playlist import and export.
 - Offline playback and lightweight storage footprint.
+
+---
+
+## Command-Line Interface (CLI)
+
+Musify ships with a cross-platform terminal CLI (`cli/Musify.Cli.csproj`) for Linux, macOS, and Windows. It controls a running desktop instance or starts the XIME audio engine headlessly when no display is available.
+
+```bash
+musify play "artist,title"
+musify play playlist "Road trip"
+musify pause | resume | next | previous | stop
+musify status
+musify seek 1:24
+musify volume 65
+musify search "terms"
+musify playlist export "/path/to/playlists.xmpx"
+```
+
+See [CLI.md](CLI.md) for the complete command reference, installation, and headless daemon usage.
+
+---
+
+## Repository layout
+
+| Directory / File | Description |
+|---|---|
+| `desktop/` | Cross-platform desktop app (.NET 8 + Avalonia UI + `XIME.Media`) |
+| `android/` | Native Android app (Gradle, minSdk 24, targetSdk 36) |
+| `cli/` | Cross-platform terminal CLI (`musify` command) |
+| `installer/` | Cross-platform GUI installer wizard |
+| `uninstaller/` | Cross-platform GUI uninstaller wizard |
+| `linux/`, `windows/`, `macos/` | Platform build output directories |
+| `screenshots/` | Desktop and Android preview screenshots |
+| `CLI.md` | Full CLI documentation |
+| `LICENSE` | BSD 3-Clause License |
 
 ---
 
@@ -148,6 +188,23 @@ Download the installer for your platform from the [Releases](https://github.com/
 | All users | `C:\Program Files\Musify` |
 
 > **macOS:** builds are not notarized, so Gatekeeper will warn on first launch (right-click -> Open).
+
+### Building from source
+
+- **Desktop (.NET 8 SDK):**
+  ```bash
+  dotnet build desktop/Musify.csproj
+  dotnet publish desktop/Musify.csproj -c Release -r linux-x64 --self-contained false -o linux
+  ```
+- **CLI (.NET 8 SDK):**
+  ```bash
+  dotnet run --project cli/Musify.Cli.csproj -- status
+  ```
+- **Android (JDK 17 + Android SDK):**
+  ```bash
+  cd android
+  ./gradlew :app:assembleRelease
+  ```
 
 ### First run
 
