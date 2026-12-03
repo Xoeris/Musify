@@ -5,7 +5,7 @@
         <xime.ui.layout.FlowLayout android:id="@+id/nestedScrollView" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
             <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
                 <xime.ui.view.View android:layout_width="match_parent" android:layout_height="100dp" />
-                <xime.ui.layout.CardLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="30dp" app:xoerisElevation="0dp">
+                <xime.ui.layout.CardLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" app:xoerisCornerRadius="30dp" app:xoerisElevation="0dp">
                     <xime.ui.layout.LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
                         <xime.ui.view.TextView android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="?attr/colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="@string/account_management" />
                         <xime.ui.layout.LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/card_account_management" android:background="?selectableItemBackground" android:padding="12dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
