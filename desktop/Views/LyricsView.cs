@@ -498,7 +498,7 @@ public class LyricsView : Control
                             MediumTypeface,
                             DefaultFontSize,
                             GlowTextBrush);
-                        item.Glyphs[i] = ftSung.BuildGeometry(default);
+                    // Skip BuildGeometry: rendering uses Skia's hardware glyph atlas via FormattedText + PushClip.
                     }
                 }
             }
@@ -727,16 +727,8 @@ public class LyricsView : Control
 
                 if (!isActive || t < 0)
                 {
-                    // Draw inactive lines per visual row via Skia's glyph cache (1 DrawText per row instead of per-word DrawGeometry).
+                    // Draw inactive lines per visual row via Skia's glyph cache without mutating FormattedText (avoids HarfBuzz re-shaping).
                     double alpha = i == _hoverLine ? 0.92 : Math.Max(0.22, 0.48 - Math.Abs(i - _activeLineIndex) * 0.055);
-                    int alphaB = AlphaByte(alpha);
-                    if (item.LastInactiveAlphaByte != alphaB)
-                    {
-                        item.LastInactiveAlphaByte = alphaB;
-                        var brush = WhiteAlphaBrushes[alphaB];
-                        for (int r = 0; r < item.RowTexts.Length; r++)
-                            item.RowTexts[r].SetForegroundBrush(brush);
-                    }
                     if (i == _hoverLine && _hoverWord >= 0 && _hoverWord < item.Tokens.Length)
                     {
                         double hx = item.XOffsets[_hoverWord];
@@ -744,11 +736,14 @@ public class LyricsView : Control
                         context.DrawRectangle(_pressed ? PressedBrush : WordHoverBrush, null,
                             new Rect(hx - 4, hRowTop - 2, item.Widths[_hoverWord] + 8, rowHeight + 4), 7, 7);
                     }
-                    for (int r = 0; r < item.RowTexts.Length; r++)
+                    using (context.PushOpacity(alpha))
                     {
-                        double rowTop = lineTop + PaddingVertical + r * rowHeight;
-                        double baseline = rowTop + (rowHeight - DefaultFontSize) / 2.0;
-                        context.DrawText(item.RowTexts[r], new Point(item.RowXOffsets[r], baseline));
+                        for (int r = 0; r < item.RowTexts.Length; r++)
+                        {
+                            double rowTop = lineTop + PaddingVertical + r * rowHeight;
+                            double baseline = rowTop + (rowHeight - DefaultFontSize) / 2.0;
+                            context.DrawText(item.RowTexts[r], new Point(item.RowXOffsets[r], baseline));
+                        }
                     }
                     continue;
                 }
@@ -756,12 +751,6 @@ public class LyricsView : Control
                 if (!item.HasWordSync)
                 {
                     // Line-synced active line: draw each visual row with a single scale transform via Skia's glyph cache.
-                    if (item.LastInactiveAlphaByte != 255)
-                    {
-                        item.LastInactiveAlphaByte = 255;
-                        for (int r = 0; r < item.RowTexts.Length; r++)
-                            item.RowTexts[r].SetForegroundBrush(Brushes.White);
-                    }
                     double lineScale = 1.04;
                     double lineLiftY = -2.0;
                     double lineCx = Bounds.Width / 2.0;
@@ -842,8 +831,14 @@ public class LyricsView : Control
                         }
                         else
                         {
-                            int step = Math.Clamp((int)(p * (SweepBrushes.Length - 1) + 0.5), 0, SweepBrushes.Length - 1);
-                            DrawWord(context, item.Glyphs[k], SweepBrushes[step], x, baseline);
+                            // Hardware glyph-atlas sweep using clip rect instead of slow Bezier PathGeometry rasterization.
+                            if (item.WordFutureTexts[k] is { } futureFt)
+                                context.DrawText(futureFt, new Point(x, baseline));
+                            if (item.WordSungTexts[k] is { } sungFt)
+                            {
+                                using (context.PushClip(new Rect(x - 2, rowTop - 8, item.Widths[k] * p + 2, rowHeight + 16)))
+                                    context.DrawText(sungFt, new Point(x, baseline));
+                            }
                         }
                     }
                 }

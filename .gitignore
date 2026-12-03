@@ -59,3 +59,9 @@ publish/
 **/android/**/build/
 **/android/build/
 # <<<
+
+# Platform build outputs
+/linux/
+/windows/
+/macos/
+/Musify/
