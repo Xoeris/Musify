@@ -162,12 +162,18 @@
 
         <Border Grid.Column="1" Background="Transparent" WindowDecorationProperties.ElementRole="TitleBar"/>
 
-        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="2">
-          <Button x:Name="ThemeToggleBtn" Classes="navButton" Width="28" Height="28" Padding="0" Margin="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-            <PathIcon Name="ThemeToggleIcon" Width="14" Height="14" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="6" Margin="0,0,6,0">
+          <Button x:Name="ThemeToggleBtn" Width="32" Height="32" Padding="0" Margin="0" CornerRadius="8"
+                  Background="{DynamicResource VoltSubtleBrush}" BorderBrush="{DynamicResource VoltBorderBrush}" BorderThickness="1"
+                  Foreground="{DynamicResource VoltTextBrush}"
+                  VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+            <PathIcon Name="ThemeToggleIcon" Width="15" Height="15" Foreground="{DynamicResource VoltTextBrush}" />
           </Button>
-          <Button x:Name="SettingsBtn" Classes="navButton" Width="28" Height="28" Padding="0" Margin="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Settings (Ctrl+,)">
-            <local:SvgIcon Source="avares://Musify/resources/svg/xoeris_settings.svg" Width="14" Height="14"/>
+          <Button x:Name="SettingsBtn" Width="32" Height="32" Padding="0" Margin="0" CornerRadius="8"
+                  Background="{DynamicResource VoltSubtleBrush}" BorderBrush="{DynamicResource VoltBorderBrush}" BorderThickness="1"
+                  Foreground="{DynamicResource VoltTextBrush}"
+                  VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Settings (Ctrl+,)">
+            <local:SvgIcon Source="avares://Musify/resources/svg/xoeris_settings.svg" Width="15" Height="15" Foreground="{DynamicResource VoltTextBrush}"/>
           </Button>
           <Button x:Name="BtnAccount" IsVisible="False" Classes="navButton" Click="AccountButton_Click" ToolTip.Tip="Account" Height="28" Padding="6,0" Margin="2,0,6,0" VerticalAlignment="Center" VerticalContentAlignment="Center">
             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
