@@ -318,19 +318,7 @@ public partial class MainWindow : Window
     // ── Player ─────────────────────────────────────────────────────────────
     private void ExpandPlayer_Click(object? sender, RoutedEventArgs e) => ExpandedPlayer.Open();
 
-    private void DevicesButton_Click(object? sender, RoutedEventArgs e)
-    {
-        bool opening = !DevicesPopup.IsOpen;
-        DevicesPopup.IsOpen = opening;
-        if (opening) RefreshDevicesPopup(forceRebuildList: true);
-    }
-
-    private void RefreshDevicesPopup() => RefreshDevicesPopup(forceRebuildList: false);
-
-    private void RefreshDevicesPopup(bool forceRebuildList)
-    {
-        TxtDeviceStatus.Text = "Playing on this PC";
-    }
+    // Devices popup removed in open-source build.
 
     private void NowPlaying_PointerPressed(object? sender, PointerPressedEventArgs e)
     {

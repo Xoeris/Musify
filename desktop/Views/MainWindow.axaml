@@ -376,24 +376,8 @@
             </Grid>
           </StackPanel>
 
-          <!-- Right: Play On-Device + Queue + Fullscreen -->
+          <!-- Right: Queue + Fullscreen -->
           <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="4">
-            <Button x:Name="BtnDevices" IsVisible="False" Classes="iconButton" Click="DevicesButton_Click" ToolTip.Tip="Play On-Device (Connect to a device)">
-              <PathIcon x:Name="DevicesButtonIcon" Width="16" Height="16"
-                        Data="M4,6H22V4H4C2.9,4 2,4.9 2,6V17H0V20H14V17H4V6M23,8H17C16.45,8 16,8.45 16,9V19C16,19.55 16.45,20 17,20H23C23.55,20 24,19.55 24,19V9C24,8.45 23.55,8 23,8M22,17H18V10H22V17Z"/>
-            </Button>
-            <Popup x:Name="DevicesPopup" PlacementTarget="{Binding #BtnDevices}" Placement="Top" HorizontalOffset="-180" VerticalOffset="-8"
-                   IsLightDismissEnabled="True">
-              <Border Background="{DynamicResource VoltPanelBrush}" BorderBrush="{DynamicResource VoltBorderBrush}" BorderThickness="1"
-                      CornerRadius="10" Padding="14,12" Width="280" BoxShadow="0 6 20 0 #80000000">
-                <StackPanel Spacing="8">
-                  <TextBlock Text="Connect to a device" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource VoltTextBrush}"/>
-                  <TextBlock x:Name="TxtDeviceStatus" Text="Playing on this PC" FontSize="11.5" Foreground="{DynamicResource VoltSubtextBrush}" TextWrapping="Wrap"/>
-                  <Rectangle Height="1" Fill="{DynamicResource VoltBorderBrush}" Margin="0,2"/>
-                  <StackPanel x:Name="DevicesListPanel" Spacing="4"/>
-                </StackPanel>
-              </Border>
-            </Popup>
             <Button Classes="iconButton" Click="ExpandPlayer_Click" ToolTip.Tip="Now playing and queue">
               <local:SvgIcon Source="avares://Musify/resources/svg/xoeris_queue.svg" Width="16" Height="16"/>
             </Button>

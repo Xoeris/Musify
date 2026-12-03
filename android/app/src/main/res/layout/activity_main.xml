@@ -69,9 +69,10 @@
             app:xoerisTopRightCornerRadius="32dp"/>
     </xime.ui.layout.LinearLayout>
 
-    <!-- Devices / Muted • Other button (same 56dp height as Sarah mic icon, next left) -->
+    <!-- Devices button removed in open-source build -->
     <xime.ui.layout.BlurLayout
         android:id="@+id/btnDevicesSync"
+        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="56dp"
         android:layout_alignParentBottom="true"

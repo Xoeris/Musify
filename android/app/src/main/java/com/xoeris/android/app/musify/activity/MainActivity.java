@@ -530,6 +530,13 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
     }
 
     private void setupDevicesButton() {
+        // Devices sync FAB removed in open-source build.
+        final android.view.View devicesPill = findViewById(R.id.btnDevicesSync);
+        if (devicesPill != null) devicesPill.setVisibility(View.GONE);
+        return;
+    }
+
+    private void _unused_setupDevicesButton() {
         final xime.ui.layout.BlurLayout devicesPill = findViewById(R.id.btnDevicesSync);
         final android.widget.TextView btnDevices = findViewById(R.id.btnDevicesLabel);
         if (devicesPill == null || btnDevices == null) return;
