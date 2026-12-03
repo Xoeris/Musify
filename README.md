@@ -10,13 +10,22 @@ Built on **XIME** (Xoeris Interactive Modular Ecosystem). Runs on **Windows, Lin
 
 ## Screenshots
 
+### Desktop
+
 | | |
 |---|---|
-| ![Musify Preview 1](screenshots/screenshot01.png) | ![Musify Preview 2](screenshots/screenshot02.png) |
-| ![Musify Preview 3](screenshots/screenshot03.png) | ![Musify Preview 4](screenshots/screenshot04.png) |
-| ![Musify Preview 5](screenshots/screenshot05.png) | ![Musify Preview 6](screenshots/screenshot06.png) |
+| ![Musify Desktop 1](screenshots/screenshot01.png) | ![Musify Desktop 2](screenshots/screenshot02.png) |
+| ![Musify Desktop 3](screenshots/screenshot03.png) | ![Musify Desktop 4](screenshots/screenshot04.png) |
+| ![Musify Desktop 5](screenshots/screenshot05.png) | ![Musify Desktop 6](screenshots/screenshot06.png) |
 
-![Musify Preview 7](screenshots/screenshot07.png)
+![Musify Desktop 7](screenshots/screenshot07.png)
+
+### Android
+
+| | | | | |
+|---|---|---|---|---|
+| ![Musify Android 1](screenshots/screenshot08.jpg) | ![Musify Android 2](screenshots/screenshot09.jpg) | ![Musify Android 3](screenshots/screenshot10.jpg) | ![Musify Android 4](screenshots/screenshot11.jpg) | ![Musify Android 5](screenshots/screenshot12.jpg) |
+| ![Musify Android 6](screenshots/screenshot13.jpg) | ![Musify Android 7](screenshots/screenshot14.jpg) | ![Musify Android 8](screenshots/screenshot15.jpg) | ![Musify Android 9](screenshots/screenshot16.jpg) | ![Musify Android 10](screenshots/screenshot17.jpg) |
 
 ---
 
