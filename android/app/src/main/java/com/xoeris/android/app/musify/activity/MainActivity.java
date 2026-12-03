@@ -89,8 +89,7 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
             this.selectedTabId = savedInstanceState.getInt("KEY_SELECTED_TAB_ID", R.id.nav_home);
         }
         setupInsets();
-        this.binding.sideHeaderMenu.dockTo(this.binding.headerAction, SideHeaderMenu.Side.RIGHT);
-        this.binding.sideHeaderMenu.setOnClickListener(v -> this.binding.bottomNavigation.performItemSelection(R.id.nav_settings));
+        // SideHeaderMenu removed in open-source build.
         checkPermissions();
         setupBottomNavigation();
         setupToolbar();
@@ -204,11 +203,11 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
         }
         if (activityRoot != null) {
             this.binding.headerAction.setBlurRootView(activityRoot);
-            this.binding.sideHeaderMenu.setBlurRootView(activityRoot);
+            // SideHeaderMenu removed in open-source build.
             this.binding.bottomNavigation.setBlurRootView(activityRoot);
             GlobalMiniPlayerManager.updateBlurRoot(activityRoot);
             this.binding.headerAction.refreshImmediately();
-            this.binding.sideHeaderMenu.refreshImmediately();
+            // SideHeaderMenu removed in open-source build.
             this.binding.bottomNavigation.refreshImmediately();
         }
     }
@@ -233,8 +232,8 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
 
 
     private void updateAccountProfileIcon() {
-        if (binding == null || binding.sideHeaderMenu == null) return;
-        binding.sideHeaderMenu.setVisibility(View.GONE);
+        // SideHeaderMenu removed in open-source build.
+        return;
     }
 
     private void setupInsets() {

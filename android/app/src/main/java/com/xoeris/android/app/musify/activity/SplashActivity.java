@@ -68,6 +68,7 @@ public class SplashActivity extends xime.ui.activity.SplashActivity {
             Intent onboarding = xime.ui.onboarding.XoerisOnboardingActivity
                     .appLoginIntent(this, MainActivity.class, "Musify")
                     .putExtra(xime.ui.onboarding.XoerisOnboardingActivity.EXTRA_MAIN_ACTIVITY, MainActivity.class.getName())
+                    .putExtra(xime.ui.onboarding.XoerisOnboardingActivity.EXTRA_SKIP_AUTH, true)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(onboarding);
         }

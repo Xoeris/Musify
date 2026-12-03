@@ -45,14 +45,6 @@
             android:elevation="1dp"
             app:tint="?attr/colorOnBackground"/>
     </xime.ui.menu.HeaderMenu>
-    <xime.ui.menu.SideHeaderMenu
-        android:id="@+id/sideHeaderMenu"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:contentDescription="Profile and settings"
-        android:elevation="2dp"
-        app:xoerisSideHeaderIcon="@drawable/ic_person"
-        app:xoerisSideHeaderSide="right" />
     <xime.ui.layout.LinearLayout
         android:orientation="vertical"
         android:id="@+id/staticBottomContainer"
