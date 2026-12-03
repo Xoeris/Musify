@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.CardLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mediaCard"
+    android:layout_width="160dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="16dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:xoerisCornerRadius="16dp"
+    app:xoerisElevation="0dp">
+
+    <xime.ui.common.IconButton
+        android:id="@+id/mediaCheckbox"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="end|top"
+        android:layout_marginRight="10dp"
+        android:layout_marginTop="10dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Selected"
+        android:scaleType="centerInside"
+        android:src="@drawable/xoeris_check_box_blank"
+        android:visibility="gone"
+        app:tint="?attr/colorPrimary" />
+
+    <xime.ui.layout.LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <xime.ui.layout.CardLayout
+            android:layout_width="144dp"
+            android:layout_height="144dp"
+            android:layout_gravity="center_horizontal"
+            app:xoerisCornerRadius="12dp"
+            app:xoerisElevation="0dp">
+
+            <xime.ui.view.PictureView
+                android:id="@+id/mediaImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_music_note"
+                android:background="?attr/colorSurfaceVariant" />
+
+        </xime.ui.layout.CardLayout>
+
+        <xime.ui.view.TextView
+            android:id="@+id/mediaTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/media_title"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="New Music Friday" />
+
+        <xime.ui.view.TextView
+            android:id="@+id/mediaSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/subtitle"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="BTS, Olivia Rodrigo, LE SSERAFIM..." />
+
+    </xime.ui.layout.LinearLayout>
+
+</xime.ui.layout.CardLayout>
+

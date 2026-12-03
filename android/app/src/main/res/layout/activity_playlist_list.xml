@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="?attr/colorSurface"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <xime.ui.layout.ConstraintLayout
+        android:id="@+id/mainContentLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/headerAction">
+        <xime.ui.layout.ReflectLayout app:xoerisIsReloadUI="true"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+            <xime.ui.layout.CoordinatorLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <xime.ui.layout.FlowLayout
+                    android:id="@+id/nestedScrollView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+                    <xime.ui.layout.LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"/>
+                        <xime.media.ui.OrbitLayout
+                            android:id="@+id/recyclerViewPlaylists"
+                            android:paddingLeft="0dp"
+                            android:paddingTop="16dp"
+                            android:paddingRight="0dp"
+                            android:paddingBottom="16dp"
+                            android:clipToPadding="false"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="0dp"
+                            android:paddingVertical="16dp"/>
+                        <xime.ui.view.TextView
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:gravity="center"
+                            android:layout_gravity="center"
+                            android:id="@+id/emptyView"
+                            android:visibility="gone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="32dp"
+                            android:text="@string/no_playlists_yet_10_10tap_the_button_to_"
+                            android:drawableTop="@drawable/ic_playlist_play"
+                            android:drawablePadding="16dp"/>
+                    </xime.ui.layout.LinearLayout>
+                </xime.ui.layout.FlowLayout>
+                <xime.ui.common.FloatingButton
+                    android:layout_gravity="end|bottom"
+                    android:id="@+id/fabCreatePlaylist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:contentDescription="Create playlist"
+                    app:srcCompat="@drawable/ic_add"/>
+            </xime.ui.layout.CoordinatorLayout>
+        </xime.ui.layout.ReflectLayout>
+    </xime.ui.layout.ConstraintLayout>
+    <xime.ui.menu.HeaderMenu
+        android:id="@+id/headerAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:elevation="0dp"
+        app:xoerisBlurRadius="18"
+        app:xoerisBlurType="glass"
+        app:xoerisBottomLeftCornerRadius="30dp"
+        app:xoerisBottomRightCornerRadius="30dp"
+        app:xoerisCornerRadius="30dp"
+        app:xoerisShowBorder="false"
+        app:xoerisTopLeftCornerRadius="0dp"
+        app:xoerisTopRightCornerRadius="0dp"
+        app:xoerisHeaderStyle="style2">
+        <xime.ui.common.IconButton
+            android:id="@+id/backButton"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_arrow_back"
+            android:scaleType="centerInside"
+            android:layout_centerVertical="true"
+            android:contentDescription="Back"
+            android:layout_marginStart="16dp"
+            android:layout_alignParentStart="true"
+            app:tint="?attr/colorOnBackground"/>
+        <xime.ui.common.IconButton
+            android:id="@+id/importButton"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_playlist_add"
+            android:scaleType="centerInside"
+            android:layout_centerVertical="true"
+            android:contentDescription="Import playlist"
+            android:layout_marginEnd="16dp"
+            android:layout_alignParentEnd="true"
+            app:tint="?attr/colorOnBackground"/>
+    </xime.ui.menu.HeaderMenu>
+
+    <!-- The bar at the bottom. It carries the trash bin, and the actions for
+         the picked playlists while the list is picking them. -->
+    <xime.ui.layout.LinearLayout
+        android:id="@+id/staticBottomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_alignParentBottom="true"
+        android:visibility="visible">
+
+        <xime.ui.menu.FooterMenu
+            android:id="@+id/playlist_list_footer"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            app:xoerisBlurType="glass"
+            app:xoerisBlurRadius="18"
+            app:xoerisCornerRadius="30dp"
+            app:xoerisTopLeftCornerRadius="32dp"
+            app:xoerisTopRightCornerRadius="32dp"
+            app:xoerisBottomLeftCornerRadius="32dp"
+            app:xoerisBottomRightCornerRadius="32dp"
+            app:xoerisMenu="@menu/playlist_list_footer_menu" />
+    </xime.ui.layout.LinearLayout>
+</xime.ui.layout.RelativeLayout>
+

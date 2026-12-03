@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-compat">
+
+    <item
+        android:id="@+id/action_add_tracks"
+        android:title="Add Tracks"
+        android:icon="@drawable/ic_playlist_add"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_edit_playlist"
+        android:title="Edit Playlist"
+        android:icon="@drawable/ic_edit"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share_playlist"
+        android:title="Share Playlist"
+        android:icon="@drawable/ic_share"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_delete_playlist"
+        android:title="Delete Playlist"
+        android:icon="@drawable/ic_delete"
+        app:showAsAction="never" />
+
+</menu>

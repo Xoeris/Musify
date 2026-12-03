@@ -1,0 +1,449 @@
+--- app/src/main/java/com/xoeris/android/app/musify/utils/ActivityMorph.java
++++ app/src/main/java/com/xoeris/android/app/musify/utils/ActivityMorph.java
+@@ -46,18 +46,8 @@
+         final Bitmap backdrop;
+         final Bitmap card;
+         final float radius;
+-        MorphLayer previewLayer;
+-        ValueAnimator previewAnimator;
+-        float previewProgress;
+-        boolean backdropReady;
+-        long startedAt;
+-        State state;
+-        final int surfaceColor;
+         Origin(Activity activity, View cardView) {
+             this.activity = new WeakReference<>(activity);
+-            android.util.TypedValue surface = new android.util.TypedValue();
+-            activity.getTheme().resolveAttribute(com.google.android.material.R.attr.colorSurface, surface, true);
+-            surfaceColor = surface.data;
+             View decor = activity.getWindow().getDecorView();
+             int[] cardPosition = new int[2];
+             int[] decorPosition = new int[2];
+@@ -77,16 +67,7 @@
+             backdrop = snapshotBuffer(decor);
+             card = snapshotBuffer(cardView);
+         }
+-        void release() {
+-            if (previewAnimator != null) previewAnimator.cancel();
+-            if (previewLayer != null && previewLayer.getParent() instanceof ViewGroup) {
+-                ((ViewGroup) previewLayer.getParent()).removeView(previewLayer);
+-            }
+-            previewLayer = null;
+-            backdrop.recycle();
+-            card.recycle();
+-        }
+-
++        void release() { backdrop.recycle(); card.recycle(); }
+     }
+ 
+     private static final class State {
+@@ -98,7 +79,6 @@
+         float progress;
+         boolean closing;
+         Runnable enterComplete;
+-        long destinationReadyAt;
+         State(Origin origin) { this.origin = origin; }
+     }
+ 
+@@ -131,31 +111,44 @@
+         Origin origin = new Origin(activity, card);
+         pending = origin;
+         intent.putExtra(EXTRA_TOKEN, origin.token);
+-        // Draw a local frame first so the morph begins on this tap. Waiting for
+-        // PixelCopy here blocked both the overlay and Activity launch on devices
+-        // where the window copy callback arrived several frames late.
+-        captureCardFast(card, origin);
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+             try {
++                // View.draw() omits hardware-rendered glass/icon content.
++                // Capture the visible source window so returning to it cannot
++                // make navigation icons or the live player suddenly reappear.
+                 PixelCopy.request(activity.getWindow(), origin.backdrop, result -> {
+-                    if (result != PixelCopy.SUCCESS || origin.backdrop.isRecycled()
+-                            || activity.isDestroyed() || origin.state != null || pending != origin) return;
+-                    origin.backdropReady = true;
++                    if (activity.isFinishing() || activity.isDestroyed()) {
++                        pending = null;
++                        origin.release();
++                        return;
++                    }
++                    if (result == PixelCopy.SUCCESS) {
++                        copySourceCard(activity, origin);
++                    } else {
++                        captureSourceFallback(activity, card, origin);
++                    }
++                    launch(activity, intent, origin);
+                 }, new Handler(Looper.getMainLooper()));
++                return;
+             } catch (IllegalArgumentException unavailableSurface) {
+-                // Keep the live source surface visible behind the moving card.
++                // Fall back to the already captured view if no surface exists.
+             }
+         }
++        captureSourceFallback(activity, card, origin);
+         launch(activity, intent, origin);
+-
+     }
+ 
+-
+-    private static void captureCardFast(View card, Origin origin) {
+-        Canvas cardCanvas = new Canvas(origin.card);
+-        cardCanvas.scale((float) origin.card.getWidth() / Math.max(1, card.getWidth()),
+-                (float) origin.card.getHeight() / Math.max(1, card.getHeight()));
+-        card.draw(cardCanvas);
++    private static void copySourceCard(Activity activity, Origin origin) {
++        View decor = activity.getWindow().getDecorView();
++        float sx = (float) origin.backdrop.getWidth() / Math.max(1, decor.getWidth());
++        float sy = (float) origin.backdrop.getHeight() / Math.max(1, decor.getHeight());
++        android.graphics.Rect source = new android.graphics.Rect(
++                Math.round(origin.bounds.left * sx), Math.round(origin.bounds.top * sy),
++                Math.round(origin.bounds.right * sx), Math.round(origin.bounds.bottom * sy));
++        Canvas canvas = new Canvas(origin.card);
++        canvas.drawBitmap(origin.backdrop, source,
++                new RectF(0, 0, origin.card.getWidth(), origin.card.getHeight()),
++                new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG));
+     }
+ 
+     private static void captureSourceFallback(Activity activity, View card, Origin origin) {
+@@ -171,46 +164,9 @@
+     }
+ 
+     private static void launch(Activity activity, Intent intent, Origin origin) {
+-        // Begin on the source window. Destination loading must never gate the
+-        // first visible movement; both fragment entry points use this path.
+-        origin.previewLayer = new MorphLayer(activity, origin);
+-        ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
+-        decor.addView(origin.previewLayer, new ViewGroup.LayoutParams(-1, -1));
+-        origin.startedAt = android.os.SystemClock.uptimeMillis();
+-        origin.previewAnimator = ValueAnimator.ofFloat(0f, 1f);
+-        origin.previewAnimator.setDuration(DURATION_MS);
+-        origin.previewAnimator.setInterpolator(new PathInterpolator(0.22f, 0.8f, 0.2f, 1f));
+-        origin.previewAnimator.addUpdateListener(value -> {
+-            origin.previewProgress = (float) value.getAnimatedValue();
+-            if (origin.state != null) origin.state.progress = origin.previewProgress;
+-            if (origin.previewLayer != null) {
+-                origin.previewLayer.progress = origin.previewProgress;
+-                origin.previewLayer.invalidate();
+-            }
+-        });
+-        origin.previewAnimator.addListener(new AnimatorListenerAdapter() {
+-            @Override public void onAnimationEnd(Animator animation) {
+-                if (origin.state != null) finishOpeningIfReady(origin.state);
+-            }
+-        });
+-        origin.previewAnimator.start();
+-        // Let the source render its first moving frame before Activity creation
+-        // starts doing work on this same main thread.
+-        decor.postOnAnimation(() -> {
+-            if (activity.isFinishing() || activity.isDestroyed()) {
+-                pending = null;
+-                origin.release();
+-                return;
+-            }
+-            startDestination(activity, intent, origin);
+-        });
+-    }
+-
+-    private static void startDestination(Activity activity, Intent intent, Origin origin) {
+         try {
+             activity.startActivity(intent);
+             activity.overridePendingTransition(0, 0);
+-
+         } catch (RuntimeException error) {
+             pending = null;
+             origin.release();
+@@ -224,24 +180,15 @@
+         if (origin == null || activity.getIntent().getLongExtra(EXTRA_TOKEN, -1) != origin.token) return;
+         pending = null;
+         State state = new State(origin);
+-        origin.state = state;
+         state.content = card == null ? null : card.get();
+         STATES.put(activity, state);
+         activity.overridePendingTransition(0, 0);
+-        // Transfer the existing overlay across windows. Creating a second one
+-        // briefly draws two cards and causes a visible jump at Activity launch.
+-        MorphLayer sourceLayer = origin.previewLayer;
++        // Cover the first destination frame while the playlist loads and lays out.
++        state.layer = new MorphLayer(activity, origin);
+         ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
+-        state.layer = sourceLayer == null ? new MorphLayer(activity, origin) : sourceLayer;
+-        state.layer.progress = origin.previewProgress;
+-        origin.previewLayer = state.layer;
+-        if (sourceLayer != null && sourceLayer.getParent() instanceof ViewGroup) {
+-            ((ViewGroup) sourceLayer.getParent()).removeView(sourceLayer);
+-        }
+         decor.addView(state.layer, new ViewGroup.LayoutParams(-1, -1));
+     }
+ 
+-
+     public static boolean isActive(Activity activity) { return STATES.containsKey(activity); }
+ 
+     public static boolean consumeReturn(Activity activity) {
+@@ -268,73 +215,20 @@
+             release(activity);
+             return;
+         }
+-        state.progress = state.origin.previewProgress;
+-        state.layer.progress = state.progress;
+         state.layer.bringToFront();
+-        // Keep the tap-time animator. Async PixelCopy and animation restarts
+-        // caused the hitch at the fragment-to-Activity handoff.
+-        finishOpeningIfReady(state);
+-    }
+-
+-    private static void finishOpeningIfReady(State state) {
+-        if (state.closing || state.layer == null || state.progress < 1f) return;
+-        detachLayer(state);
+-        completeEnter(state);
++        captureDestination(activity, state);
++        animate(activity, state, false);
+     }
+ 
+     private static void captureDestination(Activity activity, State state) {
+-        View decor = activity.getWindow().getDecorView();
+-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+-            Bitmap destination = snapshotBuffer(decor);
+-            try {
+-                PixelCopy.request(activity.getWindow(), destination, result -> {
+-                    if (STATES.get(activity) != state || state.closing || state.layer == null) {
+-                        destination.recycle();
+-                        return;
+-                    }
+-                    if (result == PixelCopy.SUCCESS) {
+-                        state.layer.setDestination(destination);
+-                        resumeOpening(state);
+-                    } else {
+-                        destination.recycle();
+-                        decor.postOnAnimation(() -> captureDestination(activity, state));
+-                    }
+-                }, new Handler(Looper.getMainLooper()));
+-                return;
+-            } catch (IllegalArgumentException unavailableSurface) {
+-                destination.recycle();
+-            }
++        state.layer.setVisibility(View.INVISIBLE);
++        Bitmap destination;
++        try {
++            destination = effectSnapshot(activity.getWindow().getDecorView());
++        } finally {
++            state.layer.setVisibility(View.VISIBLE);
+         }
+-        state.layer.setDestination(effectSnapshot(decor));
+-        resumeOpening(state);
+-    }
+-
+-    private static void resumeOpening(State state) {
+-        if (state.closing || state.layer == null) return;
+-        if (state.origin.previewAnimator != null) {
+-            state.origin.previewAnimator.cancel();
+-            state.origin.previewAnimator = null;
+-        }
+-        state.progress = state.origin.previewProgress;
+-        state.layer.progress = state.progress;
+-        ValueAnimator settle = ValueAnimator.ofFloat(state.progress, 1f);
+-        state.animator = settle;
+-        settle.setDuration(Math.max(80L, (long) (250L * (1f - state.progress))));
+-        settle.setInterpolator(new PathInterpolator(0.22f, 0.8f, 0.2f, 1f));
+-        settle.addUpdateListener(value -> {
+-            state.progress = (float) value.getAnimatedValue();
+-            state.origin.previewProgress = state.progress;
+-            state.layer.progress = state.progress;
+-            state.layer.invalidate();
+-        });
+-        settle.addListener(new AnimatorListenerAdapter() {
+-            @Override public void onAnimationEnd(Animator animation) {
+-                if (state.closing) return;
+-                state.animator = null;
+-                finishOpeningIfReady(state);
+-            }
+-        });
+-        settle.start();
++        state.layer.setDestination(destination);
+     }
+ 
+     private static void completeEnter(State state) {
+@@ -414,51 +308,30 @@
+         if (state == null) return false;
+         if (state.closing) return true;
+         state.closing = true;
+-        if (state.origin.previewAnimator != null) {
+-            state.origin.previewAnimator.cancel();
+-            state.origin.previewAnimator = null;
+-            state.progress = state.origin.previewProgress;
+-        }
+         if (state.layer == null) {
+             state.layer = new MorphLayer(activity, state.origin);
+             ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
+-            // Keep the captured source frame until a real destination frame is ready.
+-        decor.addView(state.layer, new ViewGroup.LayoutParams(-1, -1));
++            decor.addView(state.layer, new ViewGroup.LayoutParams(-1, -1));
+             state.progress = 1f;
+-            state.layer.liveDecor = decor;
++            captureDestination(activity, state);
++        } else if (state.layer.destination == null) {
++            captureDestination(activity, state);
+         }
+         animate(activity, state, true);
+         return true;
+     }
+ 
+     private static void animate(Activity activity, State state, boolean closing) {
+-        state.layer.exiting = closing;
+         int generation = ++state.generation;
+         if (state.animator != null) state.animator.cancel();
+         float target = closing ? 0f : 1f;
+         ValueAnimator animator = ValueAnimator.ofFloat(state.progress, target);
+         state.animator = animator;
+-        PathInterpolator motion = new PathInterpolator(0.22f, 0.8f, 0.2f, 1f);
+-        if (closing) {
+-            animator.setDuration(Math.max(100L, (long) (420L * state.progress)));
+-            animator.setInterpolator(motion);
+-        } else {
+-            long elapsed = android.os.SystemClock.uptimeMillis() - state.origin.startedAt;
+-            animator.setDuration(Math.max(120L, DURATION_MS - elapsed));
+-            animator.setInterpolator(new android.view.animation.LinearInterpolator());
+-        }
++        animator.setDuration(Math.max(100L, (long) ((closing ? 420L : DURATION_MS)
++                * Math.abs(target - state.progress))));
++        animator.setInterpolator(new PathInterpolator(0.22f, 0.8f, 0.2f, 1f));
+         animator.addUpdateListener(value -> {
+-            if (closing) {
+-                state.progress = (float) value.getAnimatedValue();
+-            } else {
+-                long now = android.os.SystemClock.uptimeMillis();
+-                // One clock and easing curve from tap to completion. Loading
+-                // neither slows the first phase nor restarts the acceleration.
+-                float time = Math.min(1f, (float) (now - state.origin.startedAt) / DURATION_MS);
+-                state.progress = motion.getInterpolation(time);
+-                state.layer.destinationReveal = Math.min(1f,
+-                        (float) (now - state.destinationReadyAt) / 120f);
+-            }
++            state.progress = (float) value.getAnimatedValue();
+             state.layer.progress = state.progress;
+             state.layer.invalidate();
+         });
+@@ -487,7 +360,6 @@
+         if (state.layer.getParent() instanceof ViewGroup) {
+             ((ViewGroup) state.layer.getParent()).removeView(state.layer);
+         }
+-        if (state.origin.previewLayer == state.layer) state.origin.previewLayer = null;
+         state.layer.release();
+         state.layer = null;
+     }
+@@ -513,9 +385,6 @@
+         final float[] cornerRadii = new float[8];
+         final float[] screenCornerRadii = new float[8];
+         Bitmap destination;
+-        ViewGroup liveDecor;
+-        float destinationReveal = 1f;
+-        boolean exiting;
+         float progress;
+         MorphLayer(Activity activity, Origin origin) {
+             super(activity);
+@@ -543,7 +412,6 @@
+         void setDestination(Bitmap bitmap) {
+             if (destination != null) destination.recycle();
+             destination = bitmap;
+-            destinationReveal = 1f;
+         }
+         void release() { if (destination != null) { destination.recycle(); destination = null; } }
+         private float mix(float start, float end) { return start + (end - start) * progress; }
+@@ -553,61 +421,9 @@
+         }
+         @Override protected void onDraw(Canvas canvas) {
+             screen.set(0, 0, getWidth(), getHeight());
+-            if (!exiting) {
+-                // Keep the real window visible underneath; only the tapped card
+-                // travels. This avoids stale full-screen snapshots and frame swaps.
+-                bounds.set(mix(origin.bounds.left, 0), mix(origin.bounds.top, 0),
+-                        mix(origin.bounds.right, getWidth()), mix(origin.bounds.bottom, getHeight()));
+-                float cornerProgress = smooth(0f, 1f, progress);
+-                for (int i = 0; i < cornerRadii.length; i++) {
+-                    cornerRadii[i] = origin.radius
+-                            + (screenCornerRadii[i] - origin.radius) * cornerProgress;
+-                }
+-                mask.reset();
+-                mask.addRoundRect(bounds, cornerRadii, Path.Direction.CW);
+-                int save = canvas.save();
+-                canvas.clipPath(mask);
+-                float height = origin.card.getHeight() * bounds.width() / origin.card.getWidth();
+-                artwork.set(bounds.left, bounds.centerY() - height / 2f,
+-                        bounds.right, bounds.centerY() + height / 2f);
+-                float alpha = 1f - smooth(0.35f, 0.85f, progress);
+-                paint.setAlpha(Math.round(255f * alpha));
+-                canvas.drawBitmap(origin.card, null, artwork, paint);
+-                canvas.restoreToCount(save);
+-                return;
+-            }
+-            paint.setAlpha(255);
+-            paint.setAlpha(255);
+             paint.setAlpha(255);
+-            if (origin.backdropReady) {
+-                canvas.drawBitmap(origin.backdrop, null, screen, paint);
+-            }
+-            if (origin.backdropReady && progress > 0f) {
+-                // The backdrop contains the original row. Clear its footprint
+-                // so it cannot remain visible beneath the moving surface.
+-                paint.setColor(origin.surfaceColor);
+-                canvas.drawRoundRect(origin.bounds, origin.radius, origin.radius, paint);
+-            }
+-            if (destination == null && progress == 0f) return;
+-            if (destination == null) {
+-                // PixelCopy is asynchronous. Keep the captured card moving over
+-                // the source frame while the destination surface is captured.
+-                bounds.set(mix(origin.bounds.left, 0), mix(origin.bounds.top, 0),
+-                        mix(origin.bounds.right, getWidth()), mix(origin.bounds.bottom, getHeight()));
+-                float height = origin.card.getHeight() * bounds.width() / origin.card.getWidth();
+-                artwork.set(bounds.left, bounds.centerY() - height / 2f,
+-                        bounds.right, bounds.centerY() + height / 2f);
+-                paint.setAlpha(255);
+-                canvas.drawBitmap(origin.card, null, artwork, paint);
+-                return;
+-            }
+-            // Crossfade the captured destination over the fragment as soon as
+-            // it is available. This prevents the tapped source card from
+-            // lingering behind the expanding destination surface.
+-            if (destination != null) {
+-                paint.setAlpha(Math.round(255f * smooth(0.03f, 0.48f, progress)));
+-                canvas.drawBitmap(destination, null, screen, paint);
+-            }
++            canvas.drawBitmap(origin.backdrop, null, screen, paint);
++            if (destination == null) return;
+             // The background recedes gently while the card takes focus.
+             paint.setColor(Color.BLACK);
+             paint.setAlpha(Math.round(28f * progress));
+@@ -631,31 +447,9 @@
+             canvas.drawRect(bounds, paint);
+             // Reveal destination at its real coordinates, instead of squeezing
+             // the entire screen into a row or running nested shared elements.
+-            if (liveDecor != null || destination != null) {
+-                int alpha = Math.round(255f * (exiting ? smooth(0.03f, 0.55f, progress)
+-                        : smooth(0f, 1f, destinationReveal)));
+-                if (liveDecor != null && exiting) {
+-                    int liveSave = canvas.saveLayerAlpha(screen, alpha);
+-                    for (int i = 0; i < liveDecor.getChildCount(); i++) {
+-                        View child = liveDecor.getChildAt(i);
+-                        if (child == this || child.getVisibility() != View.VISIBLE) continue;
+-                        int childSave = canvas.save();
+-                        canvas.translate(child.getLeft() - liveDecor.getScrollX(),
+-                                child.getTop() - liveDecor.getScrollY());
+-                        child.draw(canvas);
+-                        canvas.restoreToCount(childSave);
+-                    }
+-                    canvas.restoreToCount(liveSave);
+-                } else if (destination != null) {
+-                    paint.setAlpha(alpha);
+-                    canvas.drawBitmap(destination, null, screen, paint);
+-                }
+-            }
+-            float cardAlpha = 1f - smooth(0.02f, 0.25f, progress);
+-            if (!exiting && (destination != null || liveDecor != null)) {
+-                cardAlpha *= 1f - smooth(0f, 1f, destinationReveal);
+-            }
+-
++            paint.setAlpha(Math.round(255f * smooth(0.03f, 0.55f, progress)));
++            canvas.drawBitmap(destination, null, screen, paint);
++            float cardAlpha = 1f - smooth(0.02f, 0.32f, progress);
+             if (cardAlpha > 0f) {
+                 float height = origin.card.getHeight() * bounds.width() / origin.card.getWidth();
+                 artwork.set(bounds.left, bounds.centerY() - height / 2f,

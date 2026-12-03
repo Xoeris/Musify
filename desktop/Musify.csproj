@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <XoerisSingleFileProps>$([MSBuild]::GetPathOfFileAbove('Xoeris.SingleFile.props', '$(MSBuildThisFileDirectory)'))</XoerisSingleFileProps>
+  </PropertyGroup>
+  <Import Project="$(XoerisSingleFileProps)" Condition="'$(XoerisSingleFileProps)' != ''" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Musify</AssemblyName>
+    <RootNamespace>Musify</RootNamespace>
+    <Product>Musify</Product>
+    <AssemblyTitle>Musify</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- MVVM Toolkit warns about WinUI 3 AOT marshalling; Musify uses Avalonia, not WinUI. -->
+    <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
+    <!-- Startup speed: ReadyToRun precompiles Musify and its libraries (Avalonia, EF Core, SkiaSharp) to native code at
+         publish, so launch doesn't JIT-compile thousands of methods first. Only applies to the RID-specific release publish. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <!-- Windows media controls (SMTC). Musify stays on plain net8.0 and references just the Windows API projection that
+       the Windows SDK targeting pack ships. PackageDownload fetches that pack without making it a dependency. -->
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('win')) Or ('$(RuntimeIdentifier)' == '' And '$(OS)' == 'Windows_NT')">
+    <MusifyWindowsMedia>true</MusifyWindowsMedia>
+    <DefineConstants>$(DefineConstants);WINDOWS</DefineConstants>
+    <_WinSdkProjection>$(NuGetPackageRoot)microsoft.windows.sdk.net.ref/10.0.19041.57/lib/net8.0/</_WinSdkProjection>
+    <!-- Don't ship the projection's 14 MB IntelliSense XML next to the app. -->
+    <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MusifyWindowsMedia)' == 'true'">
+    <PackageDownload Include="Microsoft.Windows.SDK.NET.Ref" Version="[10.0.19041.57]" />
+    <Reference Include="Microsoft.Windows.SDK.NET" HintPath="$(_WinSdkProjection)Microsoft.Windows.SDK.NET.dll" />
+    <Reference Include="WinRT.Runtime" HintPath="$(_WinSdkProjection)WinRT.Runtime.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="resources\svg\**" />
+    <EmbeddedResource Include="Languages\*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Wayland" Version="12.1.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <!-- Linux media controls (MPRIS); the same D-Bus library Avalonia already uses. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.94.1" />
+  </ItemGroup>
+
+  <!-- Platform-neutral XIME libraries (net8.0): the SQLite library store and playback (XIME's C++ engine). XIME.UI (WPF) is not used. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\libraries\closed-source\XIME\windows\XIME\XIME.Core\XIME.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\libraries\closed-source\XIME\windows\XIME\XIME.Media\XIME.Media.csproj" />
+  </ItemGroup>
+
+  <!-- SkiaSharp / HarfBuzz ship ~100 MB of native debug symbols that end users never need. -->
+  <Target Name="DropNativeSymbols" AfterTargets="Publish">
+    <ItemGroup>
+      <_NativePdb Include="$(PublishDir)lib*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_NativePdb)" />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="../../Voltrix/shared/AccentTheme.cs" Link="Shared/AccentTheme.cs" />
+    <Compile Include="../../Voltrix/shared/SettingsMorph.cs" Link="Shared/SettingsMorph.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <xime.ui.layout.ReflectLayout app:xoerisIsReloadUI="true"
+        android:id="@+id/sineReflectEngine"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:xoerisOrientation="vertical">
+
+        <xime.media.ui.OrbitLayout
+            android:id="@+id/recyclerViewPlaylists"
+            android:clipToPadding="false"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent" />
+
+    </xime.ui.layout.ReflectLayout>
+
+    <xime.ui.layout.LinearLayout
+        android:id="@+id/emptyView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <xime.ui.view.TextView
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="32dp"
+            android:text="@string/no_playlists_yet_create_your_first_playlist_by_tapping_the_button"
+            android:drawableTop="@drawable/ic_playlist_play"
+            android:drawablePadding="16dp"/>
+    </xime.ui.layout.LinearLayout>
+</xime.ui.layout.CoordinatorLayout>

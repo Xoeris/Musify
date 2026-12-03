@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <xime.ui.layout.BlurLayout
+        android:id="@+id/selectorGlassBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="64dp"
+        app:xoerisBlurType="glass"
+        app:xoerisBlurRadius="18"
+        app:xoerisCornerRadius="32dp"
+        app:xoerisTopLeftCornerRadius="32dp"
+        app:xoerisTopRightCornerRadius="32dp"
+        app:xoerisBottomLeftCornerRadius="0dp"
+        app:xoerisBottomRightCornerRadius="0dp"
+        app:xoerisThemeMode="auto"
+        app:xoerisShowBorder="false"
+        app:xoerisShowHighlight="true">
+
+        <xime.ui.layout.LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bottom_sheet_drag_handle_shape"
+                android:alpha="0.4" />
+
+            <xime.ui.layout.LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <xime.ui.view.TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/choose_songs"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textColor="?attr/colorPrimary"
+                    android:textStyle="bold" />
+
+                <xime.ui.common.Button
+                    android:id="@+id/btnSelectAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    app:xoerisText="@string/select_all" />
+
+                <xime.ui.common.Button
+                    android:id="@+id/btnDone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:xoerisText="@string/done" />
+
+            </xime.ui.layout.LinearLayout>
+
+            <xime.media.ui.OrbitLayout
+                android:id="@+id/recyclerViewTracks"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:background="@android:color/transparent" />
+
+        </xime.ui.layout.LinearLayout>
+    </xime.ui.layout.BlurLayout>
+</xime.ui.layout.RelativeLayout>
+
+

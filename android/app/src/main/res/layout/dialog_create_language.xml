@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.Layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <xime.ui.layout.BlurLayout
+        android:id="@+id/dialogGlassBackground"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:xoerisBlurRadius="18"
+        app:xoerisCornerRadius="28dp"
+        app:xoerisThemeMode="auto">
+
+        <xime.ui.layout.LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:xoerisBlurType="none"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <xime.ui.view.TextView
+                android:id="@+id/dialogTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textStyle="bold"
+                android:textColor="?attr/colorOnSurface"
+                android:layout_marginBottom="20dp"
+                android:text="@string/new_language" />
+
+            <xime.ui.view.TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/language_name"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:layout_marginBottom="4dp" />
+
+            <!-- Language Name Input -->
+            <xime.ui.common.TextField
+                android:id="@+id/languageNameInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" />
+
+            <xime.ui.view.TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/assign_song"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:layout_marginBottom="4dp" />
+
+            <!-- Selected Track Container -->
+            <xime.ui.layout.CardLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:background="?attr/colorSurfaceVariant"
+                app:xoerisCornerRadius="12dp"
+                app:xoerisElevation="0dp">
+
+                <xime.ui.layout.LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/tvSelectedTrackName"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:text="@string/select_a_song_to_assign" />
+
+                    <xime.ui.common.Button
+                        android:id="@+id/btnSelectTrack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        app:xoerisText="@string/choose" />
+
+                </xime.ui.layout.LinearLayout>
+            </xime.ui.layout.CardLayout>
+
+            <!-- Buttons -->
+            <xime.ui.layout.LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="end">
+
+                <xime.ui.common.Button
+                    android:id="@+id/btn_cancel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    app:xoerisText="@string/cancel" />
+
+                <xime.ui.common.Button
+                    android:id="@+id/btn_create"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:xoerisText="@string/create" />
+
+            </xime.ui.layout.LinearLayout>
+
+        </xime.ui.layout.LinearLayout>
+    </xime.ui.layout.BlurLayout>
+</xime.ui.layout.Layout>
+

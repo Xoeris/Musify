@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <xime.ui.layout.ConstraintLayout
+        android:id="@+id/mainContentLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <xime.ui.layout.ReflectLayout
+            android:id="@+id/sineReflectEngine"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:xoerisIsReloadUI="true"
+            app:xoerisOrientation="vertical"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <xime.ui.layout.CoordinatorLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+            <xime.ui.layout.FlowLayout
+                android:id="@+id/nestedScrollView"
+                android:clipToPadding="false"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <xime.ui.layout.LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="100dp" />
+
+                    <xime.ui.view.PictureView
+                        android:id="@+id/iv_album_art"
+                        android:background="@drawable/rounded_corner_background"
+                        android:layout_width="180dp"
+                        android:layout_height="180dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="16dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_music_note" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/tv_track_title"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:textColor="?attr/colorOnSurface"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/track_title" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/tv_track_artist"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/artist_name" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/tv_status"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/lyrics_bulk_waiting_for_the_first_song" />
+
+                    <xime.ui.layout.LinearLayout
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp">
+
+                        <xime.ui.view.TextView
+                            android:id="@+id/tv_processed_count"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lyrics_bulk_zero_of_zero" />
+
+                        <xime.ui.common.Button
+                            android:id="@+id/btn_show_live"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            app:xoerisText="@string/lyrics_bulk_show_live"
+                            android:visibility="gone"
+                            app:xoerisTriggerIcon="@drawable/ic_arrow_forward" />
+                    </xime.ui.layout.LinearLayout>
+
+                    <xime.ui.layout.CardLayout
+                        android:id="@+id/card_folder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="20dp"
+                        app:xoerisCornerRadius="24dp"
+                        app:xoerisElevation="0dp"
+                        app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                        <xime.ui.layout.LinearLayout
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:padding="16dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <xime.ui.common.IconButton
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:background="@android:color/transparent"
+                                android:src="@drawable/ic_audio_file"
+                                app:tint="?attr/colorOnSurfaceVariant" />
+
+                            <xime.ui.layout.LinearLayout
+                                android:orientation="vertical"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="12dp">
+
+                                <xime.ui.view.TextView
+                                    android:id="@+id/tv_folder_name"
+                                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lyrics_bulk_folder" />
+
+                                <xime.ui.view.TextView
+                                    android:id="@+id/tv_folder_remaining"
+                                    android:textAppearance="?attr/textAppearanceBodySmall"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lyrics_bulk_more_songs_queued" />
+                            </xime.ui.layout.LinearLayout>
+
+                            <xime.ui.common.Button
+                                android:id="@+id/btn_skip_folder"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                app:xoerisText="@string/lyrics_bulk_skip_folder"
+                                app:xoerisTriggerIcon="@drawable/ic_skip_next" />
+                        </xime.ui.layout.LinearLayout>
+                    </xime.ui.layout.CardLayout>
+
+                    <xime.ui.layout.LinearLayout
+                        android:orientation="horizontal"
+                        android:baselineAligned="false"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="16dp">
+
+                        <xime.ui.layout.CardLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            app:xoerisCornerRadius="24dp"
+                            app:xoerisElevation="0dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                            <xime.ui.layout.LinearLayout
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <xime.ui.view.TextView
+                                    android:id="@+id/tv_synced_count"
+                                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/count_zero" />
+
+                                <xime.ui.view.TextView
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lyrics_bulk_synced" />
+                            </xime.ui.layout.LinearLayout>
+                        </xime.ui.layout.CardLayout>
+
+                        <xime.ui.layout.CardLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            app:xoerisCornerRadius="24dp"
+                            app:xoerisElevation="0dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                            <xime.ui.layout.LinearLayout
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <xime.ui.view.TextView
+                                    android:id="@+id/tv_unsynced_count"
+                                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/count_zero" />
+
+                                <xime.ui.view.TextView
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lyrics_bulk_unsynced" />
+                            </xime.ui.layout.LinearLayout>
+                        </xime.ui.layout.CardLayout>
+                    </xime.ui.layout.LinearLayout>
+
+                    <xime.ui.layout.LinearLayout
+                        android:orientation="horizontal"
+                        android:baselineAligned="false"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="12dp">
+
+                        <xime.ui.layout.CardLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            app:xoerisCornerRadius="24dp"
+                            app:xoerisElevation="0dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                            <xime.ui.layout.LinearLayout
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <xime.ui.view.TextView
+                                    android:id="@+id/tv_not_found_count"
+                                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/count_zero" />
+
+                                <xime.ui.view.TextView
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lyrics_bulk_not_found" />
+                            </xime.ui.layout.LinearLayout>
+                        </xime.ui.layout.CardLayout>
+
+                        <xime.ui.layout.CardLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            app:xoerisCornerRadius="24dp"
+                            app:xoerisElevation="0dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                            <xime.ui.layout.LinearLayout
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <xime.ui.view.TextView
+                                    android:id="@+id/tv_failed_count"
+                                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/count_zero" />
+
+                                <xime.ui.view.TextView
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lyrics_bulk_failed" />
+                            </xime.ui.layout.LinearLayout>
+                        </xime.ui.layout.CardLayout>
+                    </xime.ui.layout.LinearLayout>
+
+                    <xime.ui.bar.LinearProgressBar
+                        android:id="@+id/indicator_progress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="20dp"
+                        app:xoerisIndicatorColor="@color/xoeris_primary"
+                        app:xoerisLabelAlignWithIndicator="false"
+                        app:xoerisMax="100"
+                        app:xoerisProgress="0"
+                        app:xoerisProgressColor="@color/xoeris_primary"
+                        app:xoerisProgressHeight="16dp"
+                        app:xoerisProgressStyle="style2"
+                        app:xoerisTrackColor="?attr/colorSurfaceVariant" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/tv_progress_label"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:text="@string/lyrics_bulk_zero_of_zero" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="16dp" />
+                </xime.ui.layout.LinearLayout>
+            </xime.ui.layout.FlowLayout>
+
+            <xime.ui.layout.LinearLayout
+                android:id="@+id/layout_bulk_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="16dp">
+
+                <xime.ui.common.Button
+                    android:id="@+id/btn_run_in_background"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    app:xoerisText="@string/lyrics_bulk_run_in_background"
+                    app:xoerisTriggerIcon="@drawable/ic_file_download" />
+
+                <xime.ui.common.Button
+                    android:id="@+id/btn_stop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:minHeight="52dp"
+                    app:xoerisText="@string/lyrics_bulk_stop" />
+            </xime.ui.layout.LinearLayout>
+            </xime.ui.layout.CoordinatorLayout>
+        </xime.ui.layout.ReflectLayout>
+    </xime.ui.layout.ConstraintLayout>
+
+    <xime.ui.menu.HeaderMenu
+        android:id="@+id/headerAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:elevation="0dp"
+        app:xoerisBlurType="glass"
+        app:xoerisBlurRadius="18"
+        app:xoerisCornerRadius="30dp"
+        app:xoerisTopLeftCornerRadius="0dp"
+        app:xoerisTopRightCornerRadius="0dp"
+        app:xoerisBottomLeftCornerRadius="30dp"
+        app:xoerisBottomRightCornerRadius="30dp"
+        app:xoerisHeaderStyle="style2">
+        <xime.ui.common.IconButton
+            android:id="@+id/backButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:layout_marginStart="16dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="?attr/colorOnBackground" />
+    </xime.ui.menu.HeaderMenu>
+</xime.ui.layout.RelativeLayout>

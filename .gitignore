@@ -1,0 +1,61 @@
+# Local helper
+git-commit-push.bat
+git-push-public.bat
+
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Installers and release packages
+outputs/
+
+# Android / Gradle
+.gradle/
+.artifacts/
+.cxx/
+build/
+**/build/
+local.properties
+crash.log
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# >>> secrets and build output (added for the GitHub upload)
+*.keystore
+*.jks
+*.p12
+*.pfx
+local.properties
+.env
+.env.*
+*.hprof
+*.apk
+*.aab
+*.xem
+*.log
+*.pyc
+__pycache__/
+.gradle/
+.cxx/
+node_modules/
+.backup/
+.vs/
+obj/
+publish/
+**/bin/Debug/
+**/bin/Release/
+**/android/**/build/
+**/android/build/
+# <<<

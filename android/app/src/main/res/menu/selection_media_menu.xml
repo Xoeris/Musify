@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The actions for the tiles that are picked on the home screen. They show
+     up in the bar at the bottom while the tiles are picked. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_selection_play"
+        android:icon="@drawable/ic_play"
+        android:title="@string/selection_play" />
+</menu>

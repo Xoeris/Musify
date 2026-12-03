@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:icon="@drawable/ic_shuffle"
+        android:id="@+id/nav_shuffle"
+        android:title="Shuffle"/>
+    <item
+        android:icon="@drawable/ic_playlist_add"
+        android:id="@+id/nav_save"
+        android:title="Save"/>
+    <item
+        android:icon="@drawable/ic_clear_all"
+        android:id="@+id/nav_clear"
+        android:title="Clear"/>
+</menu>

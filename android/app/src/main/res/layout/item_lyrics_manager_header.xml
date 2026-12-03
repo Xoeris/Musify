@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.menu.SubHeaderMenu xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/miniHeader"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/transparent" />

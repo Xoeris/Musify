@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.CardLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:xoerisCornerRadius="12dp"
+    app:xoerisElevation="2dp">
+
+    <xime.ui.layout.LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <!-- PlaylistEntity info -->
+        <xime.ui.layout.LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <xime.ui.view.TextView
+                android:id="@+id/text_playlist_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/playlist_name"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="?attr/colorOnSurface" />
+
+            <xime.ui.view.TextView
+                android:id="@+id/text_deleted_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/deleted_dec_25_2023_14_30"
+                android:textSize="12sp"
+                android:textColor="?attr/colorOnSurface"
+                android:alpha="0.7"
+                android:layout_marginTop="4dp" />
+
+        </xime.ui.layout.LinearLayout>
+
+        <!-- Action buttons -->
+        <xime.ui.layout.LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginStart="16dp">
+
+            <xime.ui.common.IconButton
+                android:id="@+id/button_restore"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_restore"
+                android:contentDescription="Restore playlistEntity"
+                app:tint="?attr/colorPrimary"
+                android:layout_marginEnd="8dp" />
+
+            <xime.ui.common.IconButton
+                android:id="@+id/button_permanent_delete"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_delete_forever"
+                android:contentDescription="Permanently delete playlistEntity"
+                app:tint="?attr/colorError" />
+
+        </xime.ui.layout.LinearLayout>
+
+    </xime.ui.layout.LinearLayout>
+
+</xime.ui.layout.CardLayout>
+

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splash_root"
+    android:background="@color/musify_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <xime.ui.layout.LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true">
+
+        <xime.ui.view.PictureView
+            android:id="@+id/splash_logo"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginBottom="16dp"
+            android:src="@mipmap/ic_launcher"/>
+
+        <xime.ui.layout.LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <xime.ui.view.TextView
+                android:id="@+id/splash_title"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="@color/musify_text_primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"/>
+        </xime.ui.layout.LinearLayout>
+
+        <xime.ui.view.TextView
+            android:id="@+id/splash_subtitle"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/xoeris_music_player"/>
+    </xime.ui.layout.LinearLayout>
+
+    <xime.ui.layout.LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="48dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true">
+
+        <xime.ui.view.TextView
+            android:id="@+id/splash_status"
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/initializing"/>
+
+        <xime.ui.bar.LinearProgressBar
+            android:id="@+id/splash_indicator"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            app:xoerisProgress="0"
+            app:xoerisProgressColor="@color/musify_accent"
+            app:xoerisProgressHeight="12dp"
+            app:xoerisProgressStyle="style2"
+            app:xoerisShowIndicator="false" />
+    </xime.ui.layout.LinearLayout>
+</xime.ui.layout.RelativeLayout>

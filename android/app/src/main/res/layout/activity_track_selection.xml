@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <xime.ui.layout.ReflectLayout
+    android:id="@+id/tracksRecyclerView_reflect"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <xime.media.ui.OrbitLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/tracksRecyclerView" />
+
+</xime.ui.layout.ReflectLayout>
+
+    <LinearLayout
+        android:id="@+id/emptyStateLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginBottom="16dp"
+            android:alpha="0.6"
+            android:src="@drawable/ic_music_note"
+            app:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="Empty" />
+
+        <xime.ui.view.TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/no_tracks_found"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <xime.ui.view.TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scan_your_device_for_music_files"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <xime.ui.layout.LinearLayout
+        android:id="@+id/staticBottomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <xime.ui.menu.FooterMenu
+            android:id="@+id/bottom_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            app:xoerisBlurRadius="18"
+            app:xoerisBlurType="glass"
+            app:xoerisBottomLeftCornerRadius="32dp"
+            app:xoerisBottomRightCornerRadius="32dp"
+            app:xoerisCornerRadius="30dp"
+            app:xoerisMenu="@menu/add_to_playlist_footer_menu"
+            app:xoerisTopLeftCornerRadius="32dp"
+            app:xoerisTopRightCornerRadius="32dp" />
+
+    </xime.ui.layout.LinearLayout>
+
+    <xime.ui.menu.HeaderMenu
+        android:id="@+id/headerAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:elevation="0dp"
+        app:xoerisBlurRadius="18"
+        app:xoerisBlurType="glass"
+        app:xoerisBottomLeftCornerRadius="30dp"
+        app:xoerisBottomRightCornerRadius="30dp"
+        app:xoerisCornerRadius="30dp"
+        app:xoerisTopLeftCornerRadius="0dp"
+        app:xoerisTopRightCornerRadius="0dp"
+        app:xoerisHeaderStyle="style2">
+
+        <xime.ui.common.IconButton
+            android:id="@+id/navExitButton"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="?attr/colorOnBackground" />
+
+    </xime.ui.menu.HeaderMenu>
+
+</RelativeLayout>
+

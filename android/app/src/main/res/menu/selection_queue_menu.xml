@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The actions for the songs that are picked in the queue. They show up in
+     the bar at the bottom while the queue is picking rows. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_selection_remove"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/selection_remove_from_queue" />
+</menu>

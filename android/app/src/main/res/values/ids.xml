@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="miniPlayer" type="id" />
+    <item name="chipAll" type="id" />
+    <item name="chipMusic" type="id" />
+    <item name="chipPlaylists" type="id" />
+    <item name="chipTracks" type="id" />
+    <item name="chipArtists" type="id" />
+    <item name="chipAlbums" type="id" />
+    <item name="chipLangAll" type="id" />
+    <item name="languageFilterChipGroup" type="id" />
+    <item name="btnPlayAll" type="id" />
+    <item name="btnShuffle" type="id" />
+    <item name="trackCountText" type="id" />
+    <item name="selectAllButton" type="id" />
+    <item name="clearSelectionButton" type="id" />
+    <item name="animatedGradientBackground" type="id" />
+    <item name="btnFullscreenLyrics" type="id" />
+    <item name="fullscreenPlayerView" type="id" />
+    <item name="fullscreenLyricsView" type="id" />
+    <item name="fullscreenGradientBackground" type="id" />
+    <item name="chipLyricsAll" type="id" />
+    <item name="chipLyricsHas" type="id" />
+    <item name="chipLyricsNone" type="id" />
+    <item name="lyricsFilterChipGroup" type="id" />
+    <item name="btnBatchLyrics" type="id" />
+    <item name="tvLyricsSongCount" type="id" />
+</resources>
+

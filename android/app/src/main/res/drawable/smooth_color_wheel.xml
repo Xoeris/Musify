@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <layer-list>
+            <!-- Base hue wheel with smooth transitions -->
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="sweep"
+                        android:centerX="0.5"
+                        android:centerY="0.5"
+                        android:startColor="#FF0000"
+                        android:centerColor="#00FF00"
+                        android:endColor="#FF0000" />
+                </shape>
+            </item>
+            
+            <!-- Saturation gradient overlay -->
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:type="radial"
+                        android:centerX="0.5"
+                        android:centerY="0.5"
+                        android:gradientRadius="50%"
+                        android:startColor="#60FFFFFF"
+                        android:centerColor="#30FFFFFF"
+                        android:endColor="#00FFFFFF" />
+                </shape>
+            </item>
+            
+            <!-- Anti-aliased border -->
+            <item>
+                <shape android:shape="oval">
+                    <stroke
+                        android:width="0.5dp"
+                        android:color="#40000000" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

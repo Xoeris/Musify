@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <item
+        android:id="@+id/action_play_now"
+        android:title="Play Now"
+        android:icon="@drawable/ic_play_arrow" />
+    
+    <item
+        android:id="@+id/action_play_next"
+        android:title="Play Next"
+        android:icon="@drawable/ic_skip_next" />
+    
+    <item
+        android:id="@+id/action_move_to_top"
+        android:title="Move to Top"
+        android:icon="@drawable/ic_keyboard_arrow_up" />
+    
+    <item
+        android:id="@+id/action_move_to_bottom"
+        android:title="Move to Bottom"
+        android:icon="@drawable/ic_keyboard_arrow_down" />
+    
+    <item
+        android:id="@+id/action_remove_from_queue"
+        android:title="Remove from Queue"
+        android:icon="@drawable/ic_delete" />
+
+</menu>

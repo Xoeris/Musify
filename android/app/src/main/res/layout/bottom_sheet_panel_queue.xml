@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.xoeris.android.app.musify.activity.QueueActivity">
+
+    <!-- AmbientGlass background for the entire sheet -->
+    <xime.ui.layout.BlurLayout
+        android:id="@+id/queueGlassBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:xoerisBlurRadius="18"
+        app:xoerisCornerRadius="30dp"
+        app:xoerisThemeMode="auto"
+        app:xoerisShowBorder="false"
+        app:xoerisShowHighlight="true">
+
+        <xime.ui.layout.ReflectLayout app:xoerisIsReloadUI="true"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <xime.ui.layout.CoordinatorLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <xime.ui.layout.FlowLayout
+                    android:id="@+id/nestedScrollView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <xime.ui.layout.LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingBottom="220dp">
+
+                        <!-- Spacer for HeaderAction height when expanded (Matches 100dp) -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="100dp" />
+
+                        <!-- Queue Info Header -->
+                        <xime.ui.layout.LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="16dp"
+                            android:background="@android:color/transparent">
+
+                            <xime.ui.view.TextView
+                                android:id="@+id/queueInfoText"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/s_0_tracks_in_queue"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="14sp" />
+
+                            <xime.ui.view.TextView
+                                android:id="@+id/currentPositionText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/position_0"
+                                android:textColor="?attr/colorSecondary"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </xime.ui.layout.LinearLayout>
+
+                        <!-- Queue CycleFoundation -->
+                        <xime.media.ui.OrbitLayout
+                            android:id="@+id/queueRecyclerView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clipToPadding="false"
+                            android:nestedScrollingEnabled="false"
+                            android:elevation="0dp"
+                            tools:listitem="@layout/item_queue_track" />
+
+                        <!-- Empty State -->
+                        <xime.ui.layout.LinearLayout
+                            android:id="@+id/emptyStateLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="64dp"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <xime.ui.view.PictureView
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:src="@drawable/ic_queue_music"
+                                android:alpha="0.5"
+                                app:tint="?attr/colorOnSurface" />
+
+                            <xime.ui.view.TextView
+                                android:id="@+id/codeBase3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:text="@string/no_tracks_in_queue"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <xime.ui.view.TextView
+                                android:id="@+id/codeBase4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="@string/start_playing_music_to_see_your_queue"
+                                android:textColor="?attr/colorOnSurface"
+                                android:alpha="0.7"
+                                android:textSize="14sp" />
+
+                        </xime.ui.layout.LinearLayout>
+
+                    </xime.ui.layout.LinearLayout>
+
+                </xime.ui.layout.FlowLayout>
+
+            </xime.ui.layout.CoordinatorLayout>
+
+        </xime.ui.layout.ReflectLayout>
+
+        <!-- HeaderAction inside GlassFoundation for a blurred top bar -->
+        <xime.ui.layout.BlurLayout
+            android:id="@+id/glass_header_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:xoerisThemeMode="auto"
+            app:xoerisBlurRadius="18"
+            app:xoerisCornerRadius="30dp"
+            app:xoerisTopLeftCornerRadius="0dp"
+            app:xoerisTopRightCornerRadius="0dp"
+            android:elevation="0dp"
+            android:layout_alignParentTop="true">
+
+            <xime.ui.menu.HeaderMenu
+                android:id="@+id/headerAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent">
+
+                <xime.ui.common.IconButton
+                    android:id="@+id/backButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="16dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Back"
+                    android:src="@drawable/ic_arrow_back"
+                    android:scaleType="centerInside"
+                    app:tint="?attr/colorOnBackground"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true" />
+
+                <xime.ui.common.IconButton
+                    android:id="@+id/clearQueueButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Clear Queue"
+                    android:src="@drawable/ic_clear_all"
+                    app:tint="?attr/colorOnBackground"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+
+            </xime.ui.menu.HeaderMenu>
+
+        </xime.ui.layout.BlurLayout>
+
+        <!-- FooterAction inside GlassFoundation for a blurred bottom bar -->
+        <xime.ui.layout.BlurLayout
+            android:id="@+id/glassFooterContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:xoerisThemeMode="auto"
+            app:xoerisBlurRadius="18"
+            app:xoerisCornerRadius="30dp"
+            android:elevation="0dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="16dp">
+
+            <xime.ui.menu.FooterMenu
+                android:id="@+id/queueFooter"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:background="@android:color/transparent"
+                app:xoerisMenu="@menu/queue_footer_menu"
+                app:xoerisIconSize="28dp" />
+
+        </xime.ui.layout.BlurLayout>
+
+    </xime.ui.layout.BlurLayout>
+
+</xime.ui.layout.RelativeLayout>
+
+
+
+
+

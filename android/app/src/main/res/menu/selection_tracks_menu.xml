@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The actions for the songs that are picked in a list. They show up in the
+     bar at the bottom while the list is picking rows. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_selection_add_to_playlist"
+        android:icon="@drawable/ic_playlist_add"
+        android:title="@string/selection_add_to_playlist" />
+    <item
+        android:id="@+id/action_selection_remove"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/selection_remove_from_playlist" />
+</menu>

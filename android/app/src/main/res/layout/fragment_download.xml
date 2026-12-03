@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <xime.ui.layout.ReflectLayout
+        android:id="@+id/sineReflectEngineMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:xoerisIsReloadUI="true"
+        app:xoerisOrientation="vertical">
+
+        <xime.ui.layout.FlowLayout
+            android:id="@+id/nestedScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false">
+
+            <xime.ui.layout.LinearLayout
+                android:id="@+id/downloadRootContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="140dp">
+
+                <xime.ui.menu.SubHeaderMenu
+                    android:id="@+id/downloadSubHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent" />
+
+                <!-- Search Results Section -->
+                <xime.ui.view.TextView
+                    android:id="@+id/headerSearchResults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="8dp"
+                    android:singleLine="true"
+                    android:text="Search Results"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <xime.ui.layout.LinearLayout
+                    android:id="@+id/searchResultsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp" />
+
+                <!-- Tasks Section -->
+                <xime.ui.view.TextView
+                    android:id="@+id/headerTasks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="8dp"
+                    android:text="Tasks"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textStyle="bold" />
+
+                <xime.ui.layout.LinearLayout
+                    android:id="@+id/taskCardsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp" />
+
+                <TextView
+                    android:id="@+id/emptyTasksView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="32dp"
+                    android:text="No download tasks yet.\nUse the search bar above to find songs or paste a URL."
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp" />
+
+            </xime.ui.layout.LinearLayout>
+        </xime.ui.layout.FlowLayout>
+    </xime.ui.layout.ReflectLayout>
+</xime.ui.layout.CoordinatorLayout>

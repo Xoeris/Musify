@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingTop="8dp"
+    android:paddingRight="24dp"
+    android:paddingBottom="8dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="8dp">
+    <xime.ui.view.TextView
+        android:textSize="16sp"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:gravity="start|center_vertical"
+        android:id="@+id/tv_lyric_text"
+        android:background="?android:attr/selectableItemBackground"
+        android:focusable="true"
+        android:clickable="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/sample_lyric_line"
+        android:lineSpacingExtra="4dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:textAlignment="viewStart"/>
+</xime.ui.layout.LinearLayout>

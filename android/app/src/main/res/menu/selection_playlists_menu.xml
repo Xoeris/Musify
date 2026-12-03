@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The actions for the playlists that are picked in a list. They show up in
+     the bar at the bottom while the list is picking rows. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_selection_edit"
+        android:icon="@drawable/ic_edit"
+        android:title="@string/selection_edit" />
+    <item
+        android:id="@+id/action_selection_share"
+        android:icon="@drawable/ic_share"
+        android:title="@string/selection_share" />
+    <item
+        android:id="@+id/action_selection_delete"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/selection_delete" />
+</menu>
