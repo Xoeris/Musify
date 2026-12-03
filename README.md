@@ -38,8 +38,7 @@ Musify is a **desktop music player and audio workstation** with a companion **An
 ---
 
 ### Audio engine
-- **High-Fidelity Playback:** Powered by LibVLC audio core with hardware acceleration and bit-perfect rendering.
-- **Optimized Footprint:** Stripped of unnecessary video/disc modules (~500 unused plugins removed), providing instant startup and low RAM overhead without triggering antivirus scanning delays.
+- **High-Fidelity Playback:** Powered by XIME's native C++ audio engine (`XIME.Media`) for low-latency, bit-perfect audio rendering with minimal footprint.
 - **Crossfade & Gapless:** Customizable track crossfading (`CrossfadeLane`) with configurable duration (1–10 seconds) for seamless transitions.
 - **Volume Normalization & Boost:** Smart gain normalization with volume expansion up to 200%, matching the mobile audio experience.
 - **Context-Aware Playback Modes:** Independent shuffle and repeat memory preserved per playlist or global library.
@@ -84,8 +83,8 @@ Musify pairs a responsive **XIME** desktop frontend with a dedicated audio strea
 │  System Tray Service & Autostart     │  SQLite / EF Core (Library Store)    │
 │  Single-Instance IPC Mutex           │  PlaybackSession & CrossfadeLane     │
 ├──────────────────────────────────────┴──────────────────────────────────────┤
-│                        XIME.Media (LibVLC Core)                             │
-│       Audio-Only Decoders · DirectSound / WASAPI / PulseAudio / CoreAudio   │
+│                        XIME.Media (Native C++ Core)                         │
+│       Audio Decoders · WASAPI / PulseAudio / PipeWire / CoreAudio           │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -99,13 +98,13 @@ Musify pairs a responsive **XIME** desktop frontend with a dedicated audio strea
  │                                 │                             │
  ▼                                 ▼                             ▼
 OS Transport Session (SMTC/MPRIS)  XIME.Media Audio Core     Library Store (SQLite)
- ├─ Metadata & Track Info          ├─ LibVLC Audio Pipeline   ├─ Fast Indexed Query
+ ├─ Metadata & Track Info          ├─ Native Audio Pipeline   ├─ Fast Indexed Query
  ├─ Play / Pause / Seek / Skip     ├─ Crossfade & Gain Normal ├─ Track Metadata Cache
  └─ Hardware Media Key Listener    └─ Hardware Audio Output   └─ .xmpx Playlist Sync
 ```
 
-- **Audio-Only VLC Pipeline:** By omitting video filters and stream muxers, memory footprint is halved and first-launch disk I/O is reduced by over 70%.
-- **Dual-Lane Crossfade:** Crossfading runs two concurrent LibVLC media players modulated by a software volume ramp to prevent silence gaps or audio pops between tracks.
+- **Native C++ Audio Pipeline:** Powered directly by `XIME.Media` with no heavy video/disc player runtime, keeping startup instant and memory footprint low.
+- **Dual-Lane Crossfade:** Crossfading runs two concurrent audio lanes modulated by a smooth volume ramp to prevent silence gaps or audio pops between tracks.
 - **Thread-Safe Data Access:** Single DbContext gated through an asynchronous semaphore prevents database lockups during concurrent background scanning and UI reads.
 
 ---
@@ -142,7 +141,7 @@ Download the installer for your platform from the [Releases](https://github.com/
 | Capability | Windows | Linux | macOS |
 |---|---|---|---|
 | **Desktop UI & Themes** | ✅ Fluent theme, custom decorations | ✅ Fluent theme, X11/Wayland | ✅ Fluent theme, macOS menu bar |
-| **Audio Core (LibVLC)** | ✅ Bundled audio-only LibVLC | ✅ System libvlc | ✅ App bundle libvlc |
+| **Audio Core (`XIME.Media`)** | ✅ Native WASAPI | ✅ Native PulseAudio / PipeWire | ✅ Native CoreAudio |
 | **System Media Controls** | ✅ SMTC (WinRT) | ✅ MPRIS (D-Bus) | ✅ Now Playing |
 | **Crossfade & Normalization** | ✅ | ✅ | ✅ |
 | **System Tray & Autostart** | ✅ | ✅ | ✅ |
@@ -170,7 +169,7 @@ Musify is open-source software by Xoeris. Bug reports, feature requests, and pul
 ## Acknowledgements
 
 Musify builds on outstanding open-source work:
-- [VideoLAN LibVLC](https://www.videolan.org/vlc/libvlc.html) & [LibVLCSharp](https://github.com/videolan/libvlcsharp)
+- [Avalonia UI](https://avaloniaui.net/)
 - [Microsoft Entity Framework Core (SQLite)](https://github.com/dotnet/efcore)
 - [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)
 - [Tmds.DBus.Protocol](https://github.com/tmds/Tmds.DBus)
