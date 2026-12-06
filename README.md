@@ -92,12 +92,12 @@ XIME's native player. XIME is referenced by relative path, so keep the Programmi
 
 - **Desktop:**
   ```bash
-  dotnet build desktop/Musify.csproj
-  dotnet publish desktop/Musify.csproj -c Release -r linux-x64 --self-contained false -o linux
+  dotnet build Desktop/Musify.csproj
+  dotnet publish Desktop/Musify.csproj -c Release -r linux-x64 --self-contained false -o linux
   ```
 - **CLI:**
   ```bash
-  dotnet run --project cli/Musify.Cli.csproj -- status
+  dotnet run --project Cli/Musify.Cli.csproj -- status
   ```
 - **Android (JDK 17 + Android SDK):**
   ```bash

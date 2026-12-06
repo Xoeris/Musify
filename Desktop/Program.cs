@@ -5,7 +5,7 @@ using Musify.Core;
 namespace VoltMsc;
 
 /// <summary>
-/// The entry point of VoltMsc. It is Musify's Program.Main (Musify/desktop/Program.cs, which is not copied) with one difference:
+/// The entry point of VoltMsc. It is Musify's Program.Main (Musify/Desktop/Program.cs, which is not copied) with one difference:
 /// on a Wayland session the app uses Avalonia's Wayland backend, like the other Voltrix apps. Everything else in this project is a
 /// copy of Musify's desktop sources, kept current by sync-musify.py. If Musify's Program.cs changes, the sync warns so this file
 /// can be compared with it.

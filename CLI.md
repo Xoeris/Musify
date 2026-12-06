@@ -70,4 +70,4 @@ From any directory, call the platform launcher by its full path. For example:
 /path/to/applications/Musify/musify play "artist,title"
 ```
 
-On Windows, call `musify.cmd` or `musify.ps1` by full path. Alternatively, use `dotnet run --project /path/to/applications/Musify/cli/Musify.Cli.csproj -- play "artist,title"`.
+On Windows, call `musify.cmd` or `musify.ps1` by full path. Alternatively, use `dotnet run --project /path/to/applications/Musify/Cli/Musify.Cli.csproj -- play "artist,title"`.
