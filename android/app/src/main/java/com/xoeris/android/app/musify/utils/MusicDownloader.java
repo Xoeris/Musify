@@ -56,6 +56,14 @@ public final class MusicDownloader {
         public boolean hasAny() { return instrumental || notBlank(synced) || notBlank(plain); }
     }
 
+    /** One-time switch from the old MP3 default to keeping the source audio untouched (no lossy re-encode). */
+    public static void migrateToOriginalAudio(android.content.SharedPreferences sp) {
+        if (sp.getBoolean("original_audio_v1", false)) return;
+        android.content.SharedPreferences.Editor e = sp.edit().putBoolean("original_audio_v1", true);
+        if ("mp3".equals(sp.getString("convert_format", "mp3"))) e.putString("convert_format", "none");
+        e.apply();
+    }
+
     public static final class Options {
         /** 0 = best/unlimited, 1 = 320k, 2 = 256k, 3 = 192k, 4 = 128k. */
         public int quality = 0;
@@ -64,7 +72,7 @@ public final class MusicDownloader {
         /** "default", "mp3", "m4a", "opus", "flac", "wav" */
         public String audioFormat = "default";
         /** "none" (unconverted), "mp3", "m4a", "opus", "flac", "wav" */
-        public String convertFormat = "mp3";
+        public String convertFormat = "none";
         public String customArgs = "";
         public File outputDir = defaultDir();
     }
@@ -724,7 +732,7 @@ public final class MusicDownloader {
         if (notBlank(ytExtractorArgs)) {
             req.addOption("--extractor-args", ytExtractorArgs);
         }
-        req.addOption("-f", "bestaudio[protocol^=http][ext=m4a]/bestaudio[protocol^=http][ext=webm]/bestaudio/best");
+        req.addOption("-f", "bestaudio[protocol^=http][acodec=opus]/bestaudio[protocol^=http]/bestaudio/best");
         req.addOption("-x");
         if (opt.convertFormat != null && !opt.convertFormat.equalsIgnoreCase("none")) {
             req.addOption("--audio-format", opt.convertFormat.toLowerCase(Locale.ROOT));
@@ -816,7 +824,7 @@ public final class MusicDownloader {
             String base = sanitize(t.artist.isEmpty() ? t.title : t.artist + " - " + t.title);
             String targetExt = (opt.convertFormat != null && !opt.convertFormat.equalsIgnoreCase("none"))
                     ? opt.convertFormat.toLowerCase(Locale.ROOT)
-                    : ((opt.audioFormat != null && !opt.audioFormat.equalsIgnoreCase("default")) ? opt.audioFormat.toLowerCase(Locale.ROOT) : "m4a");
+                    : ((opt.audioFormat != null && !opt.audioFormat.equalsIgnoreCase("default")) ? opt.audioFormat.toLowerCase(Locale.ROOT) : "opus");
             File targetPlaceholder = unique(new File(opt.outputDir, base + "." + targetExt));
             String stemPath = targetPlaceholder.getPath().substring(0, targetPlaceholder.getPath().lastIndexOf('.'));
             String outTemplate = stemPath + ".%(ext)s";

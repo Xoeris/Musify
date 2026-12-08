@@ -135,7 +135,8 @@ public class DownloadFragment extends Fragment {
         android.content.SharedPreferences sp = c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         defaultQuality = sp.getInt("quality", 0);
         defaultAudioFormat = sp.getString("audio_format", "default");
-        defaultConvertFormat = sp.getString("convert_format", "mp3");
+        MusicDownloader.migrateToOriginalAudio(sp);
+        defaultConvertFormat = sp.getString("convert_format", "none");
         defaultSaveCover = sp.getBoolean("save_cover", true);
         defaultSaveLrc = sp.getBoolean("save_lrc", true);
         defaultEmbedLyrics = sp.getBoolean("embed_lyrics", true);
@@ -1321,7 +1322,7 @@ public class DownloadFragment extends Fragment {
 
         // Section: Audio quality
         root.addView(sectionLabel(c, "Audio quality"));
-        String[] qualities = {"Best (320k)", "High (256k)", "Medium (192k)", "Standard (128k)"};
+        String[] qualities = {"Best available (only when converting)", "320 kbps", "256 kbps", "192 kbps", "128 kbps"};
         xime.ui.common.Dropdown spQuality = new xime.ui.common.Dropdown(c);
         spQuality.setItems(qualities);
         spQuality.setSelection(Math.max(0, Math.min(qualities.length - 1, opts.quality)));
@@ -1558,9 +1559,9 @@ public class DownloadFragment extends Fragment {
     }
 
     private void showConvertFormatDialog(Context c, MusicDownloader.Options opts, Runnable onConfirm) {
-        String[] labels = {"Unconverted", "Convert to mp3", "Convert to m4a", "Convert to flac", "Convert to opus", "Convert to wav"};
+        String[] labels = {"Original (best, no re-encode)", "Convert to mp3", "Convert to m4a", "Convert to flac (not lossless, bigger file)", "Convert to opus", "Convert to wav (not lossless, bigger file)"};
         String[] vals = {"none", "mp3", "m4a", "flac", "opus", "wav"};
-        int checked = 1;
+        int checked = 0;
         for (int i = 0; i < vals.length; i++) if (vals[i].equals(opts.convertFormat)) checked = i;
         final int[] picked = {checked};
 

@@ -36,7 +36,7 @@ public final class DownloadSettings {
     // Format
     public int quality = 0; // 0=Best/320k, 1=256k, 2=192k, 3=128k
     public String audioFormat = "default";
-    public String convertFormat = "mp3";
+    public String convertFormat = "none";
     public boolean embedLyrics = true;
     public boolean saveLrc = true;
     public boolean mergeMultipleAudioStreams = false;
@@ -94,7 +94,8 @@ public final class DownloadSettings {
         // Format
         s.quality = sp.getInt("quality", 0);
         s.audioFormat = sp.getString("audio_format", "default");
-        s.convertFormat = sp.getString("convert_format", "mp3");
+        MusicDownloader.migrateToOriginalAudio(sp);
+        s.convertFormat = sp.getString("convert_format", "none");
         s.embedLyrics = sp.getBoolean("embed_lyrics", true);
         s.saveLrc = sp.getBoolean("save_lrc", true);
         s.mergeMultipleAudioStreams = sp.getBoolean("merge_multi_audio", false);

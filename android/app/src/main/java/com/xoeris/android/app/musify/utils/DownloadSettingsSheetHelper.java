@@ -314,7 +314,7 @@ public final class DownloadSettingsSheetHelper {
     public static void showFormatSheet(Activity activity) {
         showGlassSheet(activity, "Format", "Audio format, quality, lyrics & stream options", (c, box, s, sheet) -> {
             addSectionHeader(c, box, "Audio");
-            String[] qualities = {"Best (320k)", "High (256k)", "Medium (192k)", "Standard (128k)"};
+            String[] qualities = {"Best available (only when converting)", "320 kbps", "256 kbps", "192 kbps", "128 kbps"};
             Dropdown spQual = new Dropdown(c);
             spQual.setItems(qualities);
             spQual.setSelection(Math.max(0, Math.min(qualities.length - 1, s.quality)));
@@ -323,11 +323,11 @@ public final class DownloadSettingsSheetHelper {
             qualityParams.bottomMargin = dp(c, 8);
             box.addView(spQual, qualityParams);
 
-            String[] convLabels = {"Unconverted", "Convert to MP3", "Convert to M4A", "Convert to FLAC", "Convert to OPUS", "Convert to WAV"};
+            String[] convLabels = {"Original (best, no re-encode)", "Convert to MP3", "Convert to M4A", "Convert to FLAC (not lossless, bigger file)", "Convert to OPUS", "Convert to WAV (not lossless, bigger file)"};
             String[] convVals = {"none", "mp3", "m4a", "flac", "opus", "wav"};
             Dropdown spConv = new Dropdown(c);
             spConv.setItems(convLabels);
-            int cIdx = 1;
+            int cIdx = 0;
             for (int i = 0; i < convVals.length; i++) if (convVals[i].equals(s.convertFormat)) cIdx = i;
             spConv.setSelection(cIdx);
             spConv.setOnItemSelectedListener((pos, item) -> { s.convertFormat = convVals[pos]; s.save(c); });

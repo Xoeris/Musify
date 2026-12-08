@@ -153,7 +153,7 @@ public class AdaptiveQualityManager {
             case QUALITY_HIGH:
                 return "High (320 kbps)";
             case QUALITY_LOSSLESS:
-                return "Lossless (1411 kbps)";
+                return "CD-rate PCM (1411 kbps, only as good as its source)";
             default:
                 return "Custom (" + quality + " kbps)";
         }
