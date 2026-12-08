@@ -732,7 +732,7 @@ public final class MusicDownloader {
         if (notBlank(ytExtractorArgs)) {
             req.addOption("--extractor-args", ytExtractorArgs);
         }
-        req.addOption("-f", "bestaudio[protocol^=http][acodec=opus]/bestaudio[protocol^=http]/bestaudio/best");
+        req.addOption("-f", "bestaudio[protocol^=http][ext=m4a]/bestaudio[protocol^=http][ext=webm]/bestaudio/best");
         req.addOption("-x");
         if (opt.convertFormat != null && !opt.convertFormat.equalsIgnoreCase("none")) {
             req.addOption("--audio-format", opt.convertFormat.toLowerCase(Locale.ROOT));
@@ -824,7 +824,7 @@ public final class MusicDownloader {
             String base = sanitize(t.artist.isEmpty() ? t.title : t.artist + " - " + t.title);
             String targetExt = (opt.convertFormat != null && !opt.convertFormat.equalsIgnoreCase("none"))
                     ? opt.convertFormat.toLowerCase(Locale.ROOT)
-                    : ((opt.audioFormat != null && !opt.audioFormat.equalsIgnoreCase("default")) ? opt.audioFormat.toLowerCase(Locale.ROOT) : "opus");
+                    : ((opt.audioFormat != null && !opt.audioFormat.equalsIgnoreCase("default")) ? opt.audioFormat.toLowerCase(Locale.ROOT) : "m4a");
             File targetPlaceholder = unique(new File(opt.outputDir, base + "." + targetExt));
             String stemPath = targetPlaceholder.getPath().substring(0, targetPlaceholder.getPath().lastIndexOf('.'));
             String outTemplate = stemPath + ".%(ext)s";
@@ -867,12 +867,13 @@ public final class MusicDownloader {
 
             List<String[]> strategies = new ArrayList<>();
             if (notBlank(resolvedSource)) {
-                strategies.add(new String[]{resolvedSource, "youtube:player_client=android_vr,ios,web_safari", "Downloading clean studio audio..."});
-                strategies.add(new String[]{resolvedSource, "youtube:player_client=mweb,android,web", "Retrying with alternate client..."});
+                // yt-dlp's default clients first: android_vr streams now return HTTP 403 (checked 2026-12-08).
+                strategies.add(new String[]{resolvedSource, "", "Downloading clean studio audio..."});
+                strategies.add(new String[]{resolvedSource, "youtube:player_client=android_vr,mweb,android", "Retrying with alternate client..."});
             }
             if (notBlank(query) && !query.startsWith("http") && !notBlank(resolvedSource)) {
-                strategies.add(new String[]{"ytsearch1:" + query + " Topic", "youtube:player_client=android_vr,ios,web_safari", "Searching official Topic audio..."});
-                strategies.add(new String[]{"ytsearch1:" + query + " official audio", "youtube:player_client=android_vr,ios,web_safari", "Searching official studio audio..."});
+                strategies.add(new String[]{"ytsearch1:" + query + " Topic", "", "Searching official Topic audio..."});
+                strategies.add(new String[]{"ytsearch1:" + query + " official audio", "", "Searching official studio audio..."});
                 strategies.add(new String[]{"scsearch3:" + query, "", "Trying SoundCloud mirror..."});
             }
 
@@ -931,7 +932,9 @@ public final class MusicDownloader {
                 if (runEx != null) {
                     ytDlpError = runEx.getMessage();
                     Log.w("MusicDownloader", "yt-dlp strategy " + i + " failed: " + ytDlpError);
-                    if (isCorruptInputErr && allowAria2c) {
+                    // aria2c also fails outright on streams YouTube refuses it (exit 22 = HTTP 403); yt-dlp's own
+                    // downloader sends the headers those streams need.
+                    if ((isCorruptInputErr || errMsg.contains("aria2c")) && allowAria2c) {
                         // Retry immediately with yt-dlp's native downloader (aria2c can corrupt HLS/throttled streams)
                         allowAria2c = false;
                         cb.onProgress(10 + i * 5, "Retrying with native downloader...");
