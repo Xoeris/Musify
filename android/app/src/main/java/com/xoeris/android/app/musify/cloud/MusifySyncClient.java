@@ -32,11 +32,11 @@ import xime.media.music.MusicEngine;
 
 /**
  * Bidirectional real-time playback sync & Spotify-Connect-style Play On-Device between
- * Musify Android and Musify Desktop via api.xoeris.com.
+ * Musify Android and Musify Desktop via the account backend.
  */
 public class MusifySyncClient {
     private static final String TAG = "MusifySyncClient";
-    private static final String SYNC_URL = "https://api.xoeris.com/api/sarah/musify-sync";
+    private static final String SYNC_URL = "/api/assistant/musify-sync";
     private static final String PREFS = "musify_sync_prefs";
     private static final String KEY_USER_KEY = "musify_sync_user_key";
     private static final String KEY_DEVICE_ID = "musify_sync_device_id";

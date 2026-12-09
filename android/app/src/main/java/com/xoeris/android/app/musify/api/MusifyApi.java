@@ -15,7 +15,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MusifyApi {
-    private static final String BASE_URL = "https://api.xoeris.com/api/database1/user/";
+    private static final String BASE_URL = "/api/database1/user/";
     private static final String APP_SECRET = "musify-dev-secret-123";
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -103,7 +103,7 @@ public class MusifyApi {
                 payload.put("otp", otp);
             }
             payload.put("remember_device", rememberDevice);
-            post("https://api.xoeris.com/api/database1/login", payload, true, "MusifyApi", callback);
+            post("/api/database1/login", payload, true, "MusifyApi", callback);
         } catch (Exception e) {
             callback.onError(e.getMessage());
         }
@@ -113,7 +113,7 @@ public class MusifyApi {
         try {
             JSONObject payload = new JSONObject();
             payload.put("email", email);
-            post("https://api.xoeris.com/api/database1/request-otp", payload, true, "MusifyApi", callback);
+            post("/api/database1/request-otp", payload, true, "MusifyApi", callback);
         } catch (Exception e) {
             callback.onError(e.getMessage());
         }
@@ -127,7 +127,7 @@ public class MusifyApi {
             if (newUsername != null && !newUsername.isEmpty()) payload.put("newUsername", newUsername);
             if (newEmail != null && !newEmail.isEmpty()) payload.put("newEmail", newEmail);
             if (newPassword != null && !newPassword.isEmpty()) payload.put("newPassword", newPassword);
-            post("https://api.xoeris.com/api/database1/update-profile", payload, true, "MusifyApi", callback);
+            post("/api/database1/update-profile", payload, true, "MusifyApi", callback);
         } catch (Exception e) {
             callback.onError(e.getMessage());
         }
@@ -137,7 +137,7 @@ public class MusifyApi {
         try {
             JSONObject payload = new JSONObject();
             payload.put("credential", credential);
-            post("https://api.xoeris.com/api/database1/google-login", payload, false, "MusifyApi", callback);
+            post("/api/database1/google-login", payload, false, "MusifyApi", callback);
         } catch (Exception e) {
             callback.onError(e.getMessage());
         }
@@ -147,7 +147,7 @@ public class MusifyApi {
         try {
             JSONObject payload = new JSONObject();
             payload.put("code", code);
-            post("https://api.xoeris.com/api/database1/github-login", payload, false, "MusifyApi", callback);
+            post("/api/database1/github-login", payload, false, "MusifyApi", callback);
         } catch (Exception e) {
             callback.onError(e.getMessage());
         }
@@ -156,7 +156,7 @@ public class MusifyApi {
     public static void syncSubscription(String token, ApiCallback callback) {
         executor.execute(() -> {
             try {
-                URL url = new URL("https://api.xoeris.com/api/database1/sync");
+                URL url = new URL("/api/database1/sync");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("GET");
                 conn.setConnectTimeout(15000);

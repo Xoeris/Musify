@@ -36,7 +36,7 @@ public final class WebLanguageResolver {
     private static final String TAG = "WebLanguage";
 
     private static final String WIKIDATA_API = "https://www.wikidata.org/w/api.php";
-    private static final String USER_AGENT = "musify-language-lookup/1.0 (https://xoeris.com)";
+    private static final String USER_AGENT = "musify-language-lookup/1.0";
     private static final int TIMEOUT_MS = 6000;
     /** How many hits of a search are looked at. */
     private static final int MAX_HITS = 4;
