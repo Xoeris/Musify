@@ -92,7 +92,7 @@ public class GlobalMiniPlayerManager {
             }
         }
         // No player on this screen: only the floating buttons have to move.
-        applySmoothTranslationY(activity.findViewById(R.id.fabSarah), -offset);
+        applySmoothTranslationY(activity.findViewById(R.id.fabAssistant), -offset);
         applySmoothTranslationY(activity.findViewById(R.id.btnDevicesSync), -offset);
     }
 
@@ -444,15 +444,15 @@ public class GlobalMiniPlayerManager {
     }
 
     /**
-     * Keeps floating action controls (Devices button and Sarah FAB) positioned cleanly above
+     * Keeps floating action controls (Devices button and Assistant FAB) positioned cleanly above
      * the Dynamic PlayerView when it expands from compact circle to full-width mini player bar.
      */
     private static void updateFloatingActionOffsets(Activity activity, FrameLayout container, PlayerLayoutState state) {
         if (activity == null) return;
-        View fabSarah = activity.findViewById(R.id.fabSarah);
+        View fabAssistant = activity.findViewById(R.id.fabAssistant);
         View btnDevices = activity.findViewById(R.id.btnDevicesSync);
         View editorToolbar = activity.findViewById(R.id.editorFloatingToolbar);
-        if (fabSarah == null && btnDevices == null && editorToolbar == null) return;
+        if (fabAssistant == null && btnDevices == null && editorToolbar == null) return;
 
         boolean isBigIcon = state.miniPlayer != null && !state.miniPlayer.isProgressCollapsed();
         boolean isPausedSquare = state.miniPlayer != null && state.miniPlayer.isPausedCompact();
@@ -489,21 +489,20 @@ public class GlobalMiniPlayerManager {
             editorTargetBottom = targetBottom;
         }
 
-        // The Expanded card and Fullscreen take the screen: Devices and Sarah step out of the way.
+        // The Expanded card and Fullscreen take the screen: Devices and Assistant step out of the way.
         boolean playerTakesScreen = state.miniPlayer != null
                 && (state.miniPlayer.isFullscreenOpen()
                     || (isBigIcon && state.miniPlayer.getVisibility() == View.VISIBLE));
         if (btnDevices != null) btnDevices.setVisibility(View.GONE);
 
         float targetTranslationY = -(Math.max(0, targetBottom - baseXmlBottom));
-        applySmoothTranslationY(fabSarah, targetTranslationY);
+        applySmoothTranslationY(fabAssistant, targetTranslationY);
         applySmoothTranslationY(btnDevices, targetTranslationY);
         applySmoothTranslationY(editorToolbar, -(Math.max(0, editorTargetBottom - editorBaseBottom)));
     }
 
-    private static final int FLOATING_ANIM_DURATION_MS = 300;
-    private static final android.view.animation.PathInterpolator PLAYER_CURVE =
-            new android.view.animation.PathInterpolator(0.25f, 1f, 0.25f, 1f);
+    private static final int FLOATING_ANIM_DURATION_MS = (int) Motion.RESIZE_MS;
+    private static final android.animation.TimeInterpolator PLAYER_CURVE = Motion.RESIZE;
 
     private static void applySmoothTranslationY(View view, float targetTy) {
         if (view == null) return;
@@ -613,7 +612,7 @@ public class GlobalMiniPlayerManager {
                 if (!playerOff) return;
                 View devices = activity.findViewById(R.id.btnDevicesSync);
                 if (devices != null) devices.setVisibility(View.GONE);
-                applySmoothTranslationY(activity.findViewById(R.id.fabSarah), 0f);
+                applySmoothTranslationY(activity.findViewById(R.id.fabAssistant), 0f);
                 applySmoothTranslationY(activity.findViewById(R.id.btnDevicesSync), 0f);
                 return;
             }

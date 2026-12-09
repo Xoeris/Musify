@@ -179,8 +179,8 @@ public class FloatingActionBar {
             fill(this.bar, menu);
             this.bar.setScaleX(0.92f);
             this.bar.setScaleY(0.92f);
-            this.bar.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f).setDuration(240)
-                    .setInterpolator(new OvershootInterpolator(1.4f)).start();
+            this.bar.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f).setDuration(Motion.RESIZE_MS)
+                    .setInterpolator(Motion.RESIZE).start();
             return;
         }
         final ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
@@ -218,8 +218,8 @@ public class FloatingActionBar {
         view.setScaleX(0.85f);
         view.setScaleY(0.85f);
         view.setTranslationY(24 * density);
-        view.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f).setDuration(320)
-                .setInterpolator(new OvershootInterpolator(1.4f)).start();
+        view.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f).setDuration(Motion.GROW_MS)
+                .setInterpolator(Motion.OPEN).start();
         GlobalMiniPlayerManager.setActionBarOffset(activity, this.main.getHeight() + gap);
     }
 
@@ -256,8 +256,8 @@ public class FloatingActionBar {
         this.bar = null;
         final float density = view.getResources().getDisplayMetrics().density;
         view.setOnItemSelectedListener(null);
-        view.animate().alpha(0f).scaleX(0.85f).scaleY(0.85f).translationY(24 * density).setDuration(200)
-                .setInterpolator(new AccelerateInterpolator())
+        view.animate().alpha(0f).scaleX(0.85f).scaleY(0.85f).translationY(24 * density).setDuration(Motion.TERMINATE_MS)
+                .setInterpolator(Motion.CLOSE)
                 .withEndAction(() -> {
                     if (view.getParent() instanceof ViewGroup) ((ViewGroup) view.getParent()).removeView(view);
                 }).start();

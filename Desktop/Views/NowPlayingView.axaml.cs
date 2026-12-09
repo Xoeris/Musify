@@ -56,9 +56,13 @@ public partial class NowPlayingView : UserControl
 
     public event System.Action<bool>? VisibilityToggled;
 
-    public void Open()
+    private Control? _morphSource;
+
+    public void Open(Control? source = null)
     {
+        _morphSource = source ?? _morphSource;
         IsVisible = true;
+        if (TopLevel.GetTopLevel(this) is { } top) Motion.MorphFrom(_morphSource, this, top); else Motion.Open(this);
         AlbumBackdrop.SetAnimating(true);
         LyricsDisplay.SetAnimating(true);
         NowPlayingSpectrum.SpectrumEnabled = true;
@@ -70,8 +74,8 @@ public partial class NowPlayingView : UserControl
         AlbumBackdrop.SetAnimating(false);
         LyricsDisplay.SetAnimating(false);
         NowPlayingSpectrum.SpectrumEnabled = false;
-        IsVisible = false;
         VisibilityToggled?.Invoke(false);
+        if (TopLevel.GetTopLevel(this) is { } top) Motion.MorphTo(this, _morphSource, top, () => IsVisible = false); else Motion.Close(this, () => IsVisible = false);
     }
 
     private void Close_Click(object? sender, RoutedEventArgs e) => Close();

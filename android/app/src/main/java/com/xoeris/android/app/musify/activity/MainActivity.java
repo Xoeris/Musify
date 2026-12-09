@@ -98,7 +98,7 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
         setupGlassBlur();
         handleIntent(getIntent());
         startMusicScanner();
-        setupSarahFab();
+        setupAssistantFab();
 
     }
 
@@ -518,13 +518,13 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
     }
     @Override public boolean isMediaPlayerVisible() { return true; }
 
-    // ── Sarah + Musify Sync ───────────────────────────────────────────────────
+    // ── Assistant + Musify Sync ───────────────────────────────────────────────────
 
-    private void setupSarahFab() {
-        xime.ui.layout.BlurLayout sarahFab = findViewById(R.id.fabSarah);
-        if (sarahFab != null) {
-            sarahFab.setBlurRootView(findViewById(android.R.id.content));
-            sarahFab.setOnClickListener(v -> xesc.ai.sarah.SarahDialog.show(this));
+    private void setupAssistantFab() {
+        xime.ui.layout.BlurLayout assistantFab = findViewById(R.id.fabAssistant);
+        if (assistantFab != null) {
+            assistantFab.setBlurRootView(findViewById(android.R.id.content));
+            assistantFab.setOnClickListener(v -> xesc.ai.assistant.AssistantDialog.show(this));
         }
         setupDevicesButton();
     }

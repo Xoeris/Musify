@@ -714,11 +714,16 @@ public final class MusicDownloader {
         return download(null, t, opt, cb);
     }
 
+    /** yt-dlp's YouTube search returns nothing for queries containing the literal word ("fuck, i'm lonely"); the censored form finds it. */
+    private static String maskProfanity(String q) {
+        return q.replaceAll("\\b([fF])[uU]([cC][kK]\\w*)", "$1*$2");
+    }
+
     private static YoutubeDLRequest buildYtDlpAudioRequest(Context ctx, String target, String outTemplate, String bitrate,
                                                            Options opt, String ytExtractorArgs, boolean allowAria2c) {
         DownloadSettings ds = ctx != null ? DownloadSettings.load(ctx) : new DownloadSettings();
         YoutubeDLRequest req = new YoutubeDLRequest(target);
-        boolean isSoundCloud = target != null && target.startsWith("scsearch");
+        boolean isSoundCloud = target != null && (target.startsWith("scsearch") || target.startsWith("ytsearch5"));
         if (isSoundCloud) {
             req.addOption("--ignore-errors");
             req.addOption("--max-downloads", "1");
@@ -870,10 +875,14 @@ public final class MusicDownloader {
                 // yt-dlp's default clients first: android_vr streams now return HTTP 403 (checked 2026-12-08).
                 strategies.add(new String[]{resolvedSource, "", "Downloading clean studio audio..."});
                 strategies.add(new String[]{resolvedSource, "youtube:player_client=android_vr,mweb,android", "Retrying with alternate client..."});
+                // Age-restricted uploads ("Sign in to confirm your age") need an account: look for another upload of the song.
+                if (notBlank(query) && !query.startsWith("http")) {
+                    strategies.add(new String[]{"ytsearch5:" + maskProfanity(query) + " official audio", "youtube:player_client=default,tv_embedded,android_vr", "Source needs sign-in, trying another upload..."});
+                }
             }
             if (notBlank(query) && !query.startsWith("http") && !notBlank(resolvedSource)) {
-                strategies.add(new String[]{"ytsearch1:" + query + " Topic", "", "Searching official Topic audio..."});
-                strategies.add(new String[]{"ytsearch1:" + query + " official audio", "", "Searching official studio audio..."});
+                strategies.add(new String[]{"ytsearch1:" + maskProfanity(query) + " Topic", "", "Searching official Topic audio..."});
+                strategies.add(new String[]{"ytsearch1:" + maskProfanity(query) + " official audio", "", "Searching official studio audio..."});
                 strategies.add(new String[]{"scsearch3:" + query, "", "Trying SoundCloud mirror..."});
             }
 

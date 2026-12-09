@@ -96,9 +96,9 @@
             android:textStyle="bold" />
     </xime.ui.layout.BlurLayout>
 
-    <!-- Sarah voice assistant FAB -->
+    <!-- Assistant voice assistant FAB -->
     <xime.ui.layout.BlurLayout
-        android:id="@+id/fabSarah"
+        android:id="@+id/fabAssistant"
         android:visibility="gone"
         android:layout_width="56dp"
         android:layout_height="56dp"
@@ -106,7 +106,7 @@
         android:layout_alignParentEnd="true"
         android:layout_marginBottom="96dp"
         android:layout_marginEnd="16dp"
-        android:contentDescription="Talk to Sarah"
+        android:contentDescription="Talk to Assistant"
         android:focusable="true"
         android:elevation="6dp"
         app:xoerisBlurType="glass"
@@ -117,7 +117,7 @@
             android:layout_height="24dp"
             android:layout_gravity="center"
             android:importantForAccessibility="no"
-            app:srcCompat="@drawable/xesc_ic_sarah_mic"
+            app:srcCompat="@drawable/xesc_ic_assistant_mic"
             app:tint="#FFF0F0F5" />
     </xime.ui.layout.BlurLayout>
 </xime.ui.layout.RelativeLayout>

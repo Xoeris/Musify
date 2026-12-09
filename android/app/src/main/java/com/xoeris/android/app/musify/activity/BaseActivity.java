@@ -426,7 +426,7 @@ public abstract class BaseActivity extends Activity {
                 child.postDelayed(() -> {
                     if (child.getContext() != null) {
                         if ((child.getContext() instanceof android.app.Activity) && ((android.app.Activity) child.getContext()).isDestroyed()) return;
-                        child.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(400L).setInterpolator(new DecelerateInterpolator(2.0f)).withEndAction(() -> {
+                        child.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(com.xoeris.android.app.musify.utils.Motion.RESIZE_MS).setInterpolator(com.xoeris.android.app.musify.utils.Motion.RESIZE).withEndAction(() -> {
                             child.setTranslationY(0.0f);
                             child.setScaleX(1.0f);
                             child.setScaleY(1.0f);
