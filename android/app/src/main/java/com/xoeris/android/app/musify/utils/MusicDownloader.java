@@ -1168,7 +1168,12 @@ public final class MusicDownloader {
             cmd.add("LYRICS=" + lyrics);
             cmd.add(tmp.getAbsolutePath());
             ProcessBuilder pb = new ProcessBuilder(cmd);
-            pb.environment().put("LD_LIBRARY_PATH", ctx.getApplicationInfo().nativeLibraryDir);
+            // libffmpeg.so links against libavdevice.so and the other FFmpeg libraries, which
+            // youtubedl-android unpacks outside nativeLibraryDir: without that folder ffmpeg cannot start.
+            String ldPath = ctx.getApplicationInfo().nativeLibraryDir;
+            File unpackedLib = new File(ctx.getNoBackupFilesDir(), "youtubedl-android/packages/ffmpeg/usr/lib");
+            if (unpackedLib.isDirectory()) ldPath = ldPath + ":" + unpackedLib.getAbsolutePath();
+            pb.environment().put("LD_LIBRARY_PATH", ldPath);
             pb.redirectErrorStream(true);
             Process p = pb.start();
             try (InputStream is = p.getInputStream()) {

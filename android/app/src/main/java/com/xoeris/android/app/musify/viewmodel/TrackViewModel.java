@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import xime.media.dao.TrackDao;
 import xime.media.database.MusicDatabase;
@@ -57,7 +58,11 @@ public class TrackViewModel extends AndroidViewModel {
     private Future<?> currentScanTask;
     private ContentObserver mediaStoreObserver;
     private final Handler observerHandler = new Handler(Looper.getMainLooper());
-    
+    /** Set in onCleared: a scan posted to observerHandler before then must not reach the shut-down executors. */
+    private volatile boolean cleared = false;
+    /** Room returns a new LiveData on every getAllTracks() call, so keep the one observed to remove it again. */
+    private final LiveData<List<TrackEntity>> dbTracksSource;
+
     private volatile List<TrackEntity> rawDbTracks = new ArrayList<>();
     private final Runnable debouncedScanRunnable = () -> scanDeviceForMusic(false);
     private final Observer<List<TrackEntity>> dbObserver = tracks -> {
@@ -94,7 +99,8 @@ public class TrackViewModel extends AndroidViewModel {
         this.advancedCacheManager = new AdvancedMusicCacheManager(application);
         this.languageNLP = new xesc.ai.nlp.LanguageNLP(application);
         
-        this.trackDao.getAllTracks().observeForever(this.dbObserver);
+        this.dbTracksSource = this.trackDao.getAllTracks();
+        this.dbTracksSource.observeForever(this.dbObserver);
         registerMediaStoreObserver();
         loadInitialTracks();
     }
@@ -144,12 +150,14 @@ public class TrackViewModel extends AndroidViewModel {
     public void scanDeviceForMusic() { scanDeviceForMusic(true); }
 
     public void scanDeviceForMusic(boolean showLoading) {
-        if (this.isScanning.get()) return;
-        this.isScanning.set(true);
+        // A scan can still be asked for after onCleared (a debounced MediaStore change, a rescan after a
+        // tag edit, a screen holding on to this ViewModel). The executor is shut down by then.
+        if (this.cleared || this.scanExecutor.isShutdown()) return;
+        if (!this.isScanning.compareAndSet(false, true)) return;
         if (showLoading) this.isLoading.postValue(true);
-        
+
         if (this.currentScanTask != null) this.currentScanTask.cancel(true);
-        this.currentScanTask = this.scanExecutor.submit(() -> {
+        Runnable scan = () -> {
             try {
                 Log.d(TAG, "Starting music scan...");
                 List<TrackEntity> scanned = scanMusicFiles();
@@ -175,7 +183,14 @@ public class TrackViewModel extends AndroidViewModel {
                 if (showLoading) this.isLoading.postValue(false);
                 Log.d(TAG, "Music scan completed");
             }
-        });
+        };
+        try {
+            this.currentScanTask = this.scanExecutor.submit(scan);
+        } catch (RejectedExecutionException e) {
+            // onCleared shut the executor down between the check above and now.
+            this.isScanning.set(false);
+            if (showLoading) this.isLoading.postValue(false);
+        }
     }
 
     private List<TrackEntity> scanMusicFiles() {
@@ -588,7 +603,11 @@ public class TrackViewModel extends AndroidViewModel {
     @Override
     protected void onCleared() {
         super.onCleared();
-        this.trackDao.getAllTracks().removeObserver(this.dbObserver);
+        this.cleared = true;
+        // Drop the debounced scan and any other post still waiting on this ViewModel's handler: run after
+        // the shutdown below they threw RejectedExecutionException on the main thread and killed the app.
+        this.observerHandler.removeCallbacksAndMessages(null);
+        this.dbTracksSource.removeObserver(this.dbObserver);
         if (this.mediaStoreObserver != null) getApplication().getContentResolver().unregisterContentObserver(this.mediaStoreObserver);
         this.executor.shutdown();
         this.scanExecutor.shutdown();
