@@ -68,3 +68,6 @@ publish/
 /macos/*
 !/macos/.gitkeep
 /Musify/
+
+# Remo cache
+.remo/
