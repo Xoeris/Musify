@@ -56,8 +56,8 @@ obj/
 publish/
 **/bin/Debug/
 **/bin/Release/
-**/android/**/build/
-**/android/build/
+**/Android/**/build/
+**/Android/build/
 # <<<
 
 # Platform build outputs (keep empty folders tracked via .gitkeep)

@@ -101,7 +101,7 @@ XIME's native player. XIME is referenced by relative path, so keep the Programmi
   ```
 - **Android (JDK 17 + Android SDK):**
   ```bash
-  cd android
+  cd Android
   ./gradlew :app:assembleRelease
   ```
 
