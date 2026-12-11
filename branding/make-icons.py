@@ -9,24 +9,8 @@ here = pathlib.Path(__file__).resolve().parent
 root = here.parent
 voltrix = root.parent / "Voltrix"
 MARK = "".join(f'<path d="{p.get("d")}"/>' for p in ET.parse(here / "musify_logo.svg").getroot().iter("{http://www.w3.org/2000/svg}path"))
-# The logo's own gradient, with its two dark stops lifted so the top of the note still reads on the dark tile.
-DEFS = """<defs>
-  <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#232509"/><stop offset="0.6" stop-color="#111204"/><stop offset="1" stop-color="#060601"/>
-  </linearGradient>
-  <radialGradient id="ambient" cx="0.5" cy="0.46" r="0.54">
-    <stop offset="0" stop-color="#FBFE02" stop-opacity="0.26"/><stop offset="0.6" stop-color="#C9CC12" stop-opacity="0.08"/>
-    <stop offset="1" stop-color="#111204" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
-    <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/>
-  </radialGradient>
-  <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="120" y1="52" x2="119" y2="198">
-    <stop offset="0" stop-color="#77776C"/><stop offset="0.33" stop-color="#A1A455"/>
-    <stop offset="0.75" stop-color="#DFE237"/><stop offset="1" stop-color="#FBFE02"/>
-  </linearGradient>
-</defs>"""
+# Flat style: one solid colour for the tile and one for the note. No glow, gradients or edge line.
+TILE, ACCENT = "#161704", "#FBFE02"
 CENTRE = (120, 124)  # the middle of the note's own outline
 
 
@@ -35,17 +19,15 @@ def place(scale):
 
 
 def glyph(scale):
-    return (f'<g {place(scale)}><g opacity="0.30" filter="url(#blur)" fill="#FBFE02">{MARK}</g>'
-            f'<g fill="url(#mark)">{MARK}</g></g>')
+    return f'<g {place(scale)} fill="{ACCENT}">{MARK}</g>'
 
 
 def svg(body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">{DEFS}{body}</svg>\n'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">{body}</svg>\n'
 
 
 def backdrop(shape, inside=""):
-    return (f'<clipPath id="tile">{shape}</clipPath><g clip-path="url(#tile)"><rect width="256" height="256" fill="url(#bg)"/>'
-            f'<circle cx="128" cy="128" r="108" fill="url(#ambient)"/>{inside}<rect width="256" height="256" fill="url(#vignette)"/></g>')
+    return f'<g fill="{TILE}">{shape}</g>{inside}'
 
 
 def render(source, size):
@@ -71,9 +53,8 @@ def ico(source, target):
 
 
 ROUNDED = '<rect x="8" y="8" width="240" height="240" rx="58"/>'
-EDGE = 'fill="none" stroke="#FBFE02" stroke-opacity="0.38" stroke-width="2.2"'
-tile = svg(backdrop(ROUNDED, glyph(1.08)) + f'<rect x="9.5" y="9.5" width="237" height="237" rx="56.5" {EDGE}/>')
-round_tile = svg(backdrop('<circle cx="128" cy="128" r="120"/>', glyph(1.0)) + f'<circle cx="128" cy="128" r="118.5" {EDGE}/>')
+tile = svg(backdrop(ROUNDED, glyph(1.08)))
+round_tile = svg(backdrop('<circle cx="128" cy="128" r="120"/>', glyph(1.0)))
 # Android's adaptive icon: the launcher cuts the shape out of the middle two thirds, so the logo is centred on its own
 # outline and kept well inside the safe circle.
 ADAPTIVE = 0.70
