@@ -39,7 +39,7 @@
     <color name="xoeris_ripple_dark">#20ffffff</color>
     <color name="xoeris_glow_yellow">#402F7BFF</color>
 
-    <color name="md_theme_light_primary">#725C00</color>
+    <color name="md_theme_light_primary">#052D72</color>
     <color name="md_theme_light_onPrimary">#000000</color>
     <color name="md_theme_light_primaryContainer">#5D98FF</color>
     <color name="md_theme_light_onPrimaryContainer">#241A00</color>
@@ -66,13 +66,13 @@
     <color name="md_theme_light_inverseSurface">#2e3133</color>
     <color name="md_theme_light_inversePrimary">#2F7BFF</color>
     <color name="md_theme_light_shadow">#000000</color>
-    <color name="md_theme_light_surfaceTint">#725C00</color>
+    <color name="md_theme_light_surfaceTint">#052D72</color>
     <color name="md_theme_light_outlineVariant">#c1c7ce</color>
     <color name="md_theme_light_scrim">#000000</color>
 
     <color name="md_theme_dark_primary">#2F7BFF</color>
     <color name="md_theme_dark_onPrimary">#000000</color>
-    <color name="md_theme_dark_primaryContainer">#594800</color>
+    <color name="md_theme_dark_primaryContainer">#042359</color>
     <color name="md_theme_dark_onPrimaryContainer">#5D98FF</color>
     <color name="md_theme_dark_secondary">#d1e4ff</color>
     <color name="md_theme_dark_onSecondary">#00334e</color>
@@ -95,7 +95,7 @@
     <color name="md_theme_dark_outline">#8e9199</color>
     <color name="md_theme_dark_inverseOnSurface">#1b1c17</color>
     <color name="md_theme_dark_inverseSurface">#e4e3db</color>
-    <color name="md_theme_dark_inversePrimary">#725C00</color>
+    <color name="md_theme_dark_inversePrimary">#052D72</color>
     <color name="md_theme_dark_shadow">#000000</color>
     <color name="md_theme_dark_surfaceTint">@color/yellow_primary</color>
     <color name="md_theme_dark_outlineVariant">#2C2C30</color>
