@@ -10,7 +10,7 @@ root = here.parent
 voltrix = root.parent / "Voltrix"
 MARK = "".join(f'<path d="{p.get("d")}"/>' for p in ET.parse(here / "musify_logo.svg").getroot().iter("{http://www.w3.org/2000/svg}path"))
 # Flat style: one solid colour for the tile and one for the note. No glow, gradients or edge line.
-TILE, ACCENT = "#161704", "#FBFE02"
+TILE, ACCENT = "#050B17", "#0C65FE"
 CENTRE = (120, 124)  # the middle of the note's own outline
 
 
@@ -60,7 +60,7 @@ round_tile = svg(backdrop('<circle cx="128" cy="128" r="120"/>', glyph(1.0)))
 ADAPTIVE = 0.70
 background = svg(backdrop('<rect width="256" height="256"/>'))
 foreground = svg(glyph(ADAPTIVE))
-monochrome = svg(f'<g {place(ADAPTIVE)} fill="#fff">{MARK}</g>')
+monochrome = svg(f'<g {place(ADAPTIVE)} fill="#FFFFFF">{MARK}</g>')
 
 (here / "musify_app_icon.svg").write_text(tile)
 for target in ("Desktop/Assets/logo.ico", "Installer/Assets/logo.ico", "Uninstaller/Assets/logo.ico"):
