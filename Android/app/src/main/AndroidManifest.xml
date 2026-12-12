@@ -43,6 +43,10 @@
         
         <!-- Splash Activity as Launcher -->
         <activity
+            android:name="com.xoeris.android.app.musify.activity.OnboardingActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <activity
             android:name="com.xoeris.android.app.musify.activity.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.Musify.Splash">

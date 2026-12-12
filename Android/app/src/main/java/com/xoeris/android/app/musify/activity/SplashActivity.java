@@ -57,21 +57,9 @@ public class SplashActivity extends xime.ui.activity.SplashActivity {
     private static final String KEY_ONBOARDING_DONE = "completed";
 
     private void navigateToMainActivity() {
-        SharedPreferences prefs = getSharedPreferences(PREF_ONBOARDING, 0);
-        boolean onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, false);
-        if (onboardingDone) {
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-        } else {
-            prefs.edit().putBoolean(KEY_ONBOARDING_DONE, true).apply();
-            Intent onboarding = xime.ui.onboarding.XoerisOnboardingActivity
-                    .appLoginIntent(this, MainActivity.class, "Musify")
-                    .putExtra(xime.ui.onboarding.XoerisOnboardingActivity.EXTRA_MAIN_ACTIVITY, MainActivity.class.getName())
-                    .putExtra(xime.ui.onboarding.XoerisOnboardingActivity.EXTRA_SKIP_AUTH, true)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(onboarding);
-        }
+        Intent next = new Intent(this, xime.ui.onboarding.XoerisGuideActivity.seen(this) ? MainActivity.class : OnboardingActivity.class);
+        next.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(next);
         
         if (Build.VERSION.SDK_INT >= 34) {
             overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, android.R.anim.fade_in, android.R.anim.fade_out);

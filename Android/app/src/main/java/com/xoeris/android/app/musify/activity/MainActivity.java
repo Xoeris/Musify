@@ -459,7 +459,21 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
 
     private void setupObservers() {}
 
+    /** Says why before asking; nothing is requested until Continue is pressed. */
     private void checkPermissions() {
+        if (!(android.os.Build.VERSION.SDK_INT >= 33
+                ? androidx.core.content.ContextCompat.checkSelfPermission(this, "android.permission.READ_MEDIA_AUDIO") != android.content.pm.PackageManager.PERMISSION_GRANTED || androidx.core.content.ContextCompat.checkSelfPermission(this, "android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED || androidx.core.content.ContextCompat.checkSelfPermission(this, "android.permission.RECORD_AUDIO") != android.content.pm.PackageManager.PERMISSION_GRANTED
+                : androidx.core.content.ContextCompat.checkSelfPermission(this, "android.permission.READ_EXTERNAL_STORAGE") != android.content.pm.PackageManager.PERMISSION_GRANTED || androidx.core.content.ContextCompat.checkSelfPermission(this, "android.permission.RECORD_AUDIO") != android.content.pm.PackageManager.PERMISSION_GRANTED)) {
+            checkPermissionsNow();
+            return;
+        }
+        getWindow().getDecorView().post(() -> xime.ui.dialog.PopupDialog.showChoice(this,
+                "Allow access", "Musify needs your audio files, notifications for playback controls, and audio recording for its sound features.",
+                "Continue", this::checkPermissionsNow, "Not now", () -> {
+                }));
+    }
+
+    private void checkPermissionsNow() {
         try {
             android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS);
             String[] requestedPermissions = info.requestedPermissions;
