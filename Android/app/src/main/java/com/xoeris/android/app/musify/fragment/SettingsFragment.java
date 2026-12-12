@@ -112,7 +112,7 @@ public class SettingsFragment extends Fragment {
     private long lastHeaderClickTime = 0;
 
     public static boolean isSplashEnabled(Context context) {
-        return context.getSharedPreferences(PREFS_NAME, 0).getBoolean(KEY_SPLASH_ENABLED, true);
+        return xime.ui.onboarding.IconSplash.enabled(context);
     }
 
     public static boolean isHapticEnabled(Context context) {
@@ -176,6 +176,7 @@ public class SettingsFragment extends Fragment {
 
     private void initViews(View view) {
         this.switchSplashScreen = view.findViewById(R.id.switch_splash_screen);
+        if (switchSplashScreen != null) xime.ui.onboarding.IconSplash.bind(switchSplashScreen);
         this.switchHaptic = view.findViewById(R.id.switch_haptic);
         xime.ui.common.Switch switchTabletMode = view.findViewById(R.id.switch_tablet_mode);
         if (switchTabletMode != null) {
@@ -229,7 +230,6 @@ public class SettingsFragment extends Fragment {
     }
 
     private void loadSettings(View view) {
-        this.switchSplashScreen.setChecked(this.prefs.getBoolean(KEY_SPLASH_ENABLED, true));
         this.switchHaptic.setChecked(this.prefs.getBoolean(KEY_HAPTIC_ENABLED, true));
         this.switchShowSpectrum.setChecked(new MediaPrefs(requireContext()).isShowSpectrum());
         if (this.switchAutoDetectLanguage != null) {
@@ -382,7 +382,6 @@ public class SettingsFragment extends Fragment {
     }
 
     private void setupListeners() {
-        this.switchSplashScreen.setOnCheckedChangeListener((view, isChecked) -> this.prefs.edit().putBoolean(KEY_SPLASH_ENABLED, isChecked).apply());
         this.switchHaptic.setOnCheckedChangeListener((view, isChecked) -> {
             this.prefs.edit().putBoolean(KEY_HAPTIC_ENABLED, isChecked).apply();
             HapticRuntime.getInstance(requireContext()).setEnabled(isChecked);
