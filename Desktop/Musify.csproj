@@ -61,8 +61,8 @@
 
   <!-- Platform-neutral XIME libraries (net8.0): the SQLite library store and playback (XIME's C++ engine). XIME.UI (WPF) is not used. -->
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\libraries\open-source\XIME\windows\XIME\XIME.Core\XIME.Core.csproj" />
-    <ProjectReference Include="..\..\..\..\libraries\open-source\XIME\windows\XIME\XIME.Media\XIME.Media.csproj" />
+    <ProjectReference Include="..\..\..\..\libraries\open-source\XIME\Windows\XIME\XIME.Core\XIME.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\libraries\open-source\XIME\Windows\XIME\XIME.Media\XIME.Media.csproj" />
   </ItemGroup>
 
   <!-- SkiaSharp / HarfBuzz ship ~100 MB of native debug symbols that end users never need. -->

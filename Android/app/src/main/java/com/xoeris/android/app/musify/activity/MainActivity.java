@@ -567,7 +567,7 @@ public class MainActivity extends BaseActivity implements xime.media.ui.PlayerAc
         com.xoeris.android.app.musify.cloud.MusifySyncClient.getInstance(this).addDevicesListener((devs, activeId, other) -> {
             btnDevices.setText(other ? "Muted • Other" : "Devices");
             btnDevices.setTextColor(other ? 0xFF14110A : 0xFFF0F0F5);
-            bg.setColor(other ? 0xFFFFC94A : 0x401E1E28);
+            bg.setColor(other ? 0xFF2F7BFF : 0x401E1E28);
         });
     }
 

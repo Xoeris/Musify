@@ -256,8 +256,8 @@ public class MusifySyncClient {
 
             android.graphics.drawable.GradientDrawable rowBg = new android.graphics.drawable.GradientDrawable();
             rowBg.setCornerRadius(14 * density);
-            rowBg.setColor(d.isActive ? 0x33FFD600 : 0x1AFFFFFF);
-            rowBg.setStroke(Math.round(1 * density), d.isActive ? 0xAAFFD600 : 0x26FFFFFF);
+            rowBg.setColor(d.isActive ? 0x332F7BFF : 0x1AFFFFFF);
+            rowBg.setStroke(Math.round(1 * density), d.isActive ? 0xAA2F7BFF : 0x26FFFFFF);
             row.setBackground(rowBg);
 
             android.widget.TextView tvName = new android.widget.TextView(activity);
@@ -270,7 +270,7 @@ public class MusifySyncClient {
             android.widget.TextView tvStatus = new android.widget.TextView(activity);
             tvStatus.setText(status);
             tvStatus.setTextSize(12f);
-            tvStatus.setTextColor(d.isActive ? 0xFFFFD600 : 0xAAFFFFFF);
+            tvStatus.setTextColor(d.isActive ? 0xFF2F7BFF : 0xAAFFFFFF);
             tvStatus.setTypeface(tvStatus.getTypeface(), android.graphics.Typeface.BOLD);
             row.addView(tvStatus);
 
@@ -300,7 +300,7 @@ public class MusifySyncClient {
         btnClose.setGravity(android.view.Gravity.CENTER);
         btnClose.setPadding(dp16, dp8, dp16, dp8);
         android.graphics.drawable.GradientDrawable closeBg = new android.graphics.drawable.GradientDrawable();
-        closeBg.setColor(0xFFFFD600);
+        closeBg.setColor(0xFF2F7BFF);
         closeBg.setCornerRadius(20 * density);
         btnClose.setBackground(closeBg);
         btnClose.setOnClickListener(v -> dialog.dismiss());

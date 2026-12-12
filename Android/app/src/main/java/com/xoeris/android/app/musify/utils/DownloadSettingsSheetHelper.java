@@ -32,7 +32,7 @@ import java.util.concurrent.Executors;
  */
 public final class DownloadSettingsSheetHelper {
 
-    private static final int COLOR_YELLOW = 0xFFFFD600;
+    private static final int COLOR_YELLOW = 0xFF2F7BFF;
     private static final int COLOR_MUTED = 0x99FFFFFF;
 
     private DownloadSettingsSheetHelper() { }
@@ -406,8 +406,8 @@ public final class DownloadSettingsSheetHelper {
                 row.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
                 GradientDrawable bg = new GradientDrawable();
                 bg.setCornerRadius(dp(c, 14));
-                bg.setColor(selected ? 0x33FFD600 : 0x1AFFFFFF);
-                bg.setStroke(dp(c, 1), selected ? 0xAAFFD600 : 0x26FFFFFF);
+                bg.setColor(selected ? 0x332F7BFF : 0x1AFFFFFF);
+                bg.setStroke(dp(c, 1), selected ? 0xAA2F7BFF : 0x26FFFFFF);
                 row.setBackground(bg);
 
                 TextView tv = new TextView(c);

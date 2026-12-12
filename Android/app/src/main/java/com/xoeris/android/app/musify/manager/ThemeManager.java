@@ -46,7 +46,7 @@ public class ThemeManager {
     public int getThemeMode() { return prefs.getInt(KEY_THEME_MODE, THEME_SYSTEM); }
     public void setThemeMode(int mode) { prefs.edit().putInt(KEY_THEME_MODE, mode).apply(); }
 
-    public int getPrimaryColor() { return Color.parseColor("#FFD600"); }
+    public int getPrimaryColor() { return Color.parseColor("#2F7BFF"); }
 
     public int getOnPrimaryColor() {
         return calculateRelativeLuminance(getPrimaryColor()) > 0.179d ? Color.BLACK : Color.WHITE;

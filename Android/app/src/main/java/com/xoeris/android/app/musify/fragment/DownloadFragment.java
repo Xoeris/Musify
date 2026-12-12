@@ -68,7 +68,7 @@ import xime.ui.menu.SubHeaderMenu;
  */
 public class DownloadFragment extends Fragment {
 
-    private static final int COLOR_YELLOW = 0xFFFFD600;
+    private static final int COLOR_YELLOW = 0xFF2F7BFF;
     private static final int COLOR_CARD_BG = 0x1AFFFFFF;
     private static final int COLOR_TEXT_MUTED = 0x99FFFFFF;
 

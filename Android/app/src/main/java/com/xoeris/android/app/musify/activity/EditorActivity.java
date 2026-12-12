@@ -312,7 +312,7 @@ public class EditorActivity extends BaseActivity implements xime.media.ui.Player
     }
 
     private void applyMusifyEditorStyling() {
-        int primary = primaryColor != 0 ? primaryColor : 0xFFFFD600;
+        int primary = primaryColor != 0 ? primaryColor : 0xFF2F7BFF;
         int onPrimary = getOnPrimaryContrast();
         int containerBg = getContainerColor();
         int tonalBg = getTonalButtonColor();
@@ -427,7 +427,7 @@ public class EditorActivity extends BaseActivity implements xime.media.ui.Player
 
     private void styleFieldRow(View row, CornerPos pos, boolean changed, boolean focused) {
         if (row == null) return;
-        int primary = primaryColor != 0 ? primaryColor : 0xFFFFD600;
+        int primary = primaryColor != 0 ? primaryColor : 0xFF2F7BFF;
         int baseBg = getContainerColor();
         int bg = changed ? ColorUtils.blendARGB(baseBg, primary, 0.10f) : baseBg;
         int strokeColor = focused ? primary : (changed ? ColorUtils.setAlphaComponent(primary, 150) : getSubtleBorderColor());

@@ -9,9 +9,9 @@
     <color name="teal_700">#ff006495</color>
 
     <!-- Yellow Palette (same gold the other Xoeris apps use) -->
-    <color name="yellow_primary">#FFD600</color>
+    <color name="yellow_primary">#2F7BFF</color>
     <color name="yellow_on_primary">#000000</color>
-    <color name="yellow_primary_variant">#FFB000</color>
+    <color name="yellow_primary_variant">#2F7BFF</color>
 
     <color name="xoeris_primary">@color/yellow_primary</color>
     <color name="xoeris_accent">@color/yellow_primary</color>
@@ -37,11 +37,11 @@
     <color name="xoeris_glass_highlight">#45ffffff</color>
     <color name="xoeris_ripple_light">#20000000</color>
     <color name="xoeris_ripple_dark">#20ffffff</color>
-    <color name="xoeris_glow_yellow">#40FFD600</color>
+    <color name="xoeris_glow_yellow">#402F7BFF</color>
 
     <color name="md_theme_light_primary">#725C00</color>
     <color name="md_theme_light_onPrimary">#000000</color>
-    <color name="md_theme_light_primaryContainer">#FFE082</color>
+    <color name="md_theme_light_primaryContainer">#5D98FF</color>
     <color name="md_theme_light_onPrimaryContainer">#241A00</color>
     <color name="md_theme_light_secondary">#50606e</color>
     <color name="md_theme_light_onSecondary">#ffffff</color>
@@ -64,16 +64,16 @@
     <color name="md_theme_light_outline">#71787e</color>
     <color name="md_theme_light_inverseOnSurface">#f0f0f3</color>
     <color name="md_theme_light_inverseSurface">#2e3133</color>
-    <color name="md_theme_light_inversePrimary">#FFD600</color>
+    <color name="md_theme_light_inversePrimary">#2F7BFF</color>
     <color name="md_theme_light_shadow">#000000</color>
     <color name="md_theme_light_surfaceTint">#725C00</color>
     <color name="md_theme_light_outlineVariant">#c1c7ce</color>
     <color name="md_theme_light_scrim">#000000</color>
 
-    <color name="md_theme_dark_primary">#FFD600</color>
+    <color name="md_theme_dark_primary">#2F7BFF</color>
     <color name="md_theme_dark_onPrimary">#000000</color>
     <color name="md_theme_dark_primaryContainer">#594800</color>
-    <color name="md_theme_dark_onPrimaryContainer">#FFE082</color>
+    <color name="md_theme_dark_onPrimaryContainer">#5D98FF</color>
     <color name="md_theme_dark_secondary">#d1e4ff</color>
     <color name="md_theme_dark_onSecondary">#00334e</color>
     <color name="md_theme_dark_secondaryContainer">#1e2a32</color>
