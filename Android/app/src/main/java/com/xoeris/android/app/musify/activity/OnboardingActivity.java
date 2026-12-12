@@ -20,7 +20,7 @@ public class OnboardingActivity extends XoerisGuideActivity {
 
     @Override
     protected Look look() {
-        return new Look(Edge.SWEEP, Marks.ORBIT, 28, Typeface.create("sans-serif", Typeface.NORMAL), 0xFF141823);
+        return new Look(Edge.FLAT, Marks.ORBIT, 28, Typeface.create("sans-serif", Typeface.NORMAL), 0xFF141823);
     }
 
     @Override
